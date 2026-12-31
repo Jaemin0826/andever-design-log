@@ -1280,6 +1280,12 @@
       ]
      }
     ]
+   },
+   "job": {
+    "type": "tidy",
+    "at": "2027-01-01 02:38",
+    "id": "mybukome",
+    "state": "queued"
    }
   }
  ]
