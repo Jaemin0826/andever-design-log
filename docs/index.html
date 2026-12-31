@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>앤에버 디자인 버전</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root{--bg:#141418;--up:#1e1e25;--line:#33333e;--ink:#f4f4f7;--sub:#b1b1bd;--p:#6A6CFF;--pt:#a9aaff;--q:#ffc46b;--ok:#7fd6b0;--no:#ff9c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1160px;margin:auto;padding-inline:20px}a{color:var(--pt)}h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--pt);outline-offset:2px}[hidden]{display:none!important}
+button{font-family:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;background:none;border:1px solid var(--line);padding:0 16px}
+header{background:#4d4fd6;color:#fff}header .w{padding-block:32px 28px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em}header p{margin-top:10px}
+.g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-block:32px 72px}
+aside{position:sticky;top:24px;align-self:start}aside h2{font-size:15px;color:var(--sub);font-weight:600;margin-bottom:10px}
+#vs{display:grid;gap:8px}#vs button{text-align:left;padding:12px 14px;display:grid;gap:3px;font-weight:400;line-height:1.45}
+#vs b{font-size:19px}#vs small{font-size:14px;color:var(--sub)}#vs [aria-current]{border-color:var(--p);background:#25264a}#vs [aria-current] small{color:#d3d4ff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tabs [aria-pressed=true]{background:var(--ink);color:#141418;border-color:var(--ink)}
+.sum{margin-top:18px;font-size:19px;font-weight:600;line-height:1.45}
+article{padding-block:30px;border-bottom:1px solid var(--line)}article:last-child{border:0}
+h3{font-size:24px;line-height:1.3;letter-spacing:-.01em}.d{color:var(--sub);margin-top:4px}
+dl{margin-top:16px;display:grid;gap:1px;border-radius:12px;overflow:hidden}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;background:var(--up);padding:11px 16px}dt{color:var(--sub)}
+.t{margin-top:16px;display:grid;gap:7px}.t li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.t b{font-weight:700}
+.개발{color:var(--pt)}.결정{color:var(--q)}.디자인,.해결{color:var(--ok)}.추가{color:var(--q)}
+.scr{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--sub)}
+del{color:var(--no)}ins{color:var(--ok);text-decoration:none;font-weight:600}
+details{margin-top:14px}summary{cursor:pointer;color:var(--pt);min-height:44px;display:flex;align-items:center;font-weight:600}details li{padding:8px 0;border-top:1px solid var(--line)}
+.e{padding:36px 0;color:var(--sub)}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:22px}aside{position:static}dl div{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:14px}}
+</style></head><body>
+<header><div class="w"><h1 id="title">앤에버 디자인 버전</h1><p id="st"></p></div></header>
+<div class="w g"><aside><h2>버전</h2><div id="vs"></div></aside>
+<main><div class="tabs"><button id="now" aria-pressed="true">이 버전 보기</button><button id="cmp" aria-pressed="false">이전 버전과 비교</button></div>
+<p class="sum" id="sum"></p><div id="out"><p class="e">불러오는 중이에요.</p></div></main></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=async p=>{const r=await fetch('data/'+p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r.json()};
+let W,V=[],file='',cur=0,mode='now';
+const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,li=(k,t)=>`<li><b class="${esc(k)}">${esc(k)}</b><span>${t}</span></li>`;
+const scr=s=>{const t=esc(`${s.no} ${s.device}`);return file?`<a target="_blank" rel="noopener" href="https://www.figma.com/design/${encodeURIComponent(file)}/?node-id=${encodeURIComponent(s.node.replace(':','-'))}">${t}</a>`:`<span>${t}</span>`};
+// 두 버전의 같은 항목을 비교해 달라진 줄만 돌려준다
+const diff=(a,b)=>{const spec=[],todo=[],was=`<del>`,A=Object.fromEntries((a?.spec||[]).map(s=>[s.label,s.value])),B=Object.fromEntries((b?.spec||[]).map(s=>[s.label,s.value]));
+ for(const l of new Set([...Object.keys(A),...Object.keys(B)]))if(A[l]!==B[l])spec.push([l,[l in A&&`${was}${esc(A[l])}</del>`,l in B&&`<ins>${esc(B[l])}</ins>`].filter(Boolean).join(' → ')]);
+ for(const s of b?.screens||[]){const o=a?.screens.find(x=>x.node===s.node);if(o&&o.no!==s.no)spec.push(['화면 번호 '+s.device,`<del>${esc(o.no)}</del> → <ins>${esc(s.no)}</ins>`])}
+ const at=(a?.todo||[]).map(x=>x.text),bt=(b?.todo||[]).map(x=>x.text);
+ for(const x of a?.todo||[])if(!bt.includes(x.text))todo.push(['해결',x.text]);
+ for(const x of b?.todo||[])if(a&&!at.includes(x.text))todo.push(['추가',`${x.who}: ${x.text}`]);
+ return{spec,todo,any:spec.length||todo.length||!a||!b}};
+const dhtml=d=>(d.spec.length?`<dl>${d.spec.map(s=>row(esc(s[0]),s[1])).join('')}</dl>`:'')+(d.todo.length?`<ul class="t">${d.todo.map(t=>li(t[0],esc(t[1]))).join('')}</ul>`:'');
+const hist=id=>V.map((v,i)=>{const b=v.items.find(x=>x.id===id),a=i&&V[i-1].items.find(x=>x.id===id);if(!b)return'';if(!a)return`<li><b>${esc(v.v)}</b> ${esc(v.date)} 처음 등록</li>`;const d=diff(a,b);return d.any?`<li><b>${esc(v.v)}</b> ${esc(v.date)}${dhtml(d)}</li>`:''}).reverse().join('');
+function draw(){
+ const v=V[cur],p=V[cur-1];$('sum').textContent=mode==='now'?v.summary:p?`${p.v}에서 ${v.v}로 바뀐 점`:'';
+ $('vs').innerHTML=V.map((x,i)=>`<button data-i="${i}" ${i===cur?'aria-current="true"':''}><b>${esc(x.v)}</b><small>${esc(x.date)}</small><span>${esc(x.summary)}</span></button>`).reverse().join('');
+ $('now').setAttribute('aria-pressed',mode==='now');$('cmp').setAttribute('aria-pressed',mode==='cmp');
+ if(mode==='now')$('out').innerHTML=v.items.map(x=>`<article><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><dl>${x.spec.map(s=>row(esc(s.label),esc(s.value))).join('')}</dl><ul class="t">${x.todo.map(t=>li(t.who,esc(t.text))).join('')}</ul><div class="scr">${x.screens.map(scr).join('')}</div><details><summary>이 화면의 변경 이력</summary><ul>${hist(x.id)}</ul></details></article>`).join('');
+ else if(!p)$('out').innerHTML='<p class="e">첫 버전이라 비교할 이전 버전이 없어요.</p>';
+ else{const ids=[...new Set([...v.items,...p.items].map(x=>x.id))];
+  $('out').innerHTML=ids.map(id=>{const b=v.items.find(x=>x.id===id),a=p.items.find(x=>x.id===id),d=diff(a,b);return d.any?`<article><h3>${esc((b||a).title)}${!a?' (새 화면)':!b?' (삭제됨)':''}</h3>${dhtml(d)}</article>`:''}).join('')||'<p class="e">달라진 점이 없어요.</p>'}
+}
+const read=()=>{const m=location.hash.slice(1).split('-'),i=V.findIndex(x=>x.v===m[0]);cur=i<0?V.length-1:i;mode=m[1]==='compare'?'cmp':'now';draw()};
+const go=(i,m)=>{location.hash=V[i].v+(m==='cmp'?'-compare':'')};
+$('vs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,mode)};
+$('now').onclick=()=>go(cur,'now');$('cmp').onclick=()=>go(cur,'cmp');addEventListener('hashchange',read);
+(async()=>{try{const x=await get('index.json');W=x.works[0];file=x.figmaFile;$('title').textContent=W.title;$('st').textContent=W.status;V=await Promise.all(W.versions.map(async v=>({...v,...await get(`${W.id}/${v.v}.json`)})));read()}catch{$('out').innerHTML='<p class="e">기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'}})();
+}
+</script></body></html>
