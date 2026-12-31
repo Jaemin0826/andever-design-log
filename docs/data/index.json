@@ -54,7 +54,8 @@
      "v": "v1.0"
     },
     {
-     "start": "2027-01-01 00:38"
+     "start": "2027-01-01 00:38",
+     "end": "2027-01-01 01:06"
     }
    ],
    "versions": [
@@ -65,11 +66,116 @@
      "summary": "영상 플레이어 크기 옵션 교체, 이용권 영역 위 빈 박스 삭제"
     }
    ],
-   "job": {
-    "type": "end",
-    "at": "2027-01-01 01:06",
-    "id": "mybrb691",
-    "state": "queued"
+   "draft": {
+    "at": "mybrb691",
+    "summary": "PC 영상 플레이어 크기 옵션 교체, 충전 클릭 시 화면과 모바일 선수 바텀시트 추가",
+    "note": "모바일 영상 상세의 플레이어가 아직 PC용 size=lg이고, 충전 클릭 시 PC 팝업은 제목이 '댓글', 버튼이 '버튼'으로 남아 있어 확인이 필요해 보여요.",
+    "items": [
+     {
+      "id": "player",
+      "title": "영상 플레이어",
+      "screens": [
+       {
+        "no": "영상 상세",
+        "device": "PC",
+        "node": "28348:79771"
+       }
+      ],
+      "spec": [
+       {
+        "label": "크기",
+        "from": "size=sm",
+        "value": "size=lg"
+       }
+      ]
+     },
+     {
+      "id": "charge-pc",
+      "title": "충전 클릭 시",
+      "screens": [
+       {
+        "no": "충전 클릭 시",
+        "device": "PC",
+        "node": "28354:263801"
+       }
+      ],
+      "spec": [
+       {
+        "label": "추가된 화면",
+        "value": "영상 상세 위에 어두운 배경과 가운데 팝업"
+       },
+       {
+        "label": "배경",
+        "value": "Dim size=lg, color=strong"
+       },
+       {
+        "label": "팝업",
+        "value": "Modal type=Center, size=sm (버튼 2개 가로 배치)"
+       }
+      ]
+     },
+     {
+      "id": "charge-mobile",
+      "title": "충전 클릭 시",
+      "screens": [
+       {
+        "no": "충전 클릭 시",
+        "device": "모바일",
+        "node": "28354:263112"
+       }
+      ],
+      "spec": [
+       {
+        "label": "추가된 화면",
+        "value": "영상 상세 (팝업 없음)"
+       },
+       {
+        "label": "탭",
+        "value": "경기(선택됨), 스탯, 선수(바깥 화살표 아이콘)"
+       }
+      ]
+     },
+     {
+      "id": "player-sheet-mobile",
+      "title": "선수 바텀시트",
+      "screens": [
+       {
+        "no": "선수 바텀시트",
+        "device": "모바일",
+        "node": "28354:263127"
+       }
+      ],
+      "spec": [
+       {
+        "label": "추가된 화면",
+        "value": "영상 아래를 덮는 바텀시트 (BottomSheet type=Sheet)"
+       },
+       {
+        "label": "제목",
+        "value": "선수, 오른쪽에 닫기 버튼"
+       },
+       {
+        "label": "내용",
+        "value": "전체·나의 추적 칩, 추적된 선수가 없을 때 안내"
+       },
+       {
+        "label": "하단",
+        "value": "보유한 이용권 개수, 충전 버튼, 선수 추적 시작 버튼"
+       }
+      ]
+     },
+     {
+      "id": "common-section-container",
+      "title": "공통: SectionContainer",
+      "screens": [],
+      "spec": [
+       {
+        "label": "size=lg 안쪽",
+        "value": "바뀜 (어떤 값인지는 자동으로 확인하지 못함, 이 작업 페이지에서는 쓰지 않음)"
+       }
+      ]
+     }
+    ]
    }
   },
   {
