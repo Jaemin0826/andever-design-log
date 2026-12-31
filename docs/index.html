@@ -36,10 +36,14 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;
 @keyframes open{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dd ul{background:#fafafc}}@media(prefers-reduced-transparency:reduce){.dd ul{background:#fafafc}}[hidden]{display:none!important}
 .day{font-size:20px;margin-top:36px}.ver{padding:14px 0 12px;border-bottom:1px solid #17181c}.ver a{font-weight:650}
+.back{flex-basis:100%;min-height:36px;display:flex;align-items:center;color:#5d616b;text-decoration:none;justify-self:start}.back:hover{color:#17181c}#hd{flex:1 1 300px}#hd h2{font-size:22px;line-height:1.35}#p{align-items:end;padding-bottom:18px;border-bottom:1px solid #e3e5ea}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#a9adb8}.st.on::before{background:#5355e8}.st.end::before{background:#1a9c70}
+.ses{color:#5d616b;font-size:15px;margin-top:4px}
+.grp{margin-top:32px;color:#5d616b;font-size:15px;font-weight:600}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;margin:0 -14px;padding:16px 14px;border-radius:18px;color:inherit;text-decoration:none}.wk:hover{background:var(--soft)}.wk b{font-size:17px}.wk .n{grid-column:1}.wk .st{grid-row:1/3;grid-column:2}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button></aside><div class="body">
-<header><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">작업별</button><button id="bt">시간순</button></nav></header>
-<div id="p" hidden><div class="dd" id="w"></div><div class="dd" id="v"></div></div>
+<header><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
+<div id="p" hidden><a class="back" href="#">← 업무 목록</a><div id="hd"></div><div class="dd" id="v"></div></div>
 <main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <script>
 {
@@ -62,20 +66,29 @@ function changes(V,i){
  if(num.length)h+=`<p class="e">화면 번호 변경: ${num.length===b.length?'모든 화면':num.map(esc).join(', ')}</p>`;
  return h||'<p class="e">달라진 점이 없어요.</p>';
 }
-// 주소: #time 은 시간순, #작업id/버전 은 작업별
-function draw(){
- const k=location.hash.slice(1),time=k==='time';
- $('bt').setAttribute('aria-pressed',time);$('bw').setAttribute('aria-pressed',!time);$('p').hidden=time;
- if(time){
-  const at=v=>v.date+' '+(v.time||''),L=W.flatMap((w,n)=>w.versions.map((v,i)=>({w,v,i,n}))).sort((x,y)=>at(y.v).localeCompare(at(x.v))||x.n-y.n||y.i-x.i);let day='';
-  $('o').innerHTML=L.map(({w,v,i})=>{const d=v.date!==day?`<h2 class="day">${esc(day=v.date)}</h2>`:'';
-   return d+`<p class="ver">${v.time?esc(v.time)+' ':''}<a href="#${esc(w.id)}/${esc(v.v)}">${esc(w.title)} ${esc(v.v)}</a></p>`+(i?changes(w.versions,i):`<p class="e">첫 기록, 화면 ${v.items.length}개</p>`)}).join('');
-  return}
- const[id,ver]=k.split('/'),wi=Math.max(0,W.findIndex(w=>w.id===id)),V=W[wi].versions;let i=V.findIndex(x=>x.v===ver);if(i<0)i=V.length-1;
- cw=wi;dw(W.map((w,n)=>[n,w.title]),wi);dv(V.map((v,n)=>[n,`${v.v} · ${v.date}`]).reverse(),i);
- $('o').innerHTML=changes(V,i);
+const ST={'대기':'','진행 중':'on','종료':'end'},dot=d=>String(d??'').replace(/-/g,'.'),st=w=>`<span class="st ${ST[w.status]||''}">${esc(w.status)}</span>`;
+// 시작·종료 한 번을 한 줄로. 같은 날 끝나면 종료는 시각만 적는다
+const ses=x=>{const a=dot(x.start),b=dot(x.end);return esc(!b?`${a} 시작, 작업 중`:a.slice(0,10)===b.slice(0,10)?`${a} ~ ${b.slice(11)}`:`${a} ~ ${b}`)+(x.v?` · ${esc(x.v)}`:'')};
+const last=w=>[...(w.sessions||[]).flatMap(x=>[x.start,x.end]),...w.versions.map(v=>v.date+(v.time?' '+v.time:'')),w.created].filter(Boolean).sort().pop()||'';
+function list(){
+ return Object.keys(ST).sort((a,b)=>['진행 중','대기','종료'].indexOf(a)-['진행 중','대기','종료'].indexOf(b)).map(k=>{const L=W.filter(w=>w.status===k).sort((a,b)=>last(b).localeCompare(last(a)));
+  return L.length?`<h2 class="grp">${k} ${L.length}</h2>`+L.map(w=>{const o=(w.sessions||[]).at(-1),v=w.versions.at(-1);return`<a class="wk" href="#${esc(w.id)}"><b>${esc(w.title)}</b><span class="n">${o?ses(o):v?`${esc(v.v)} · ${esc(dot(v.date))}`:'아직 기록 없음'}</span></a>`}).join(''):''}).join('')||'<p class="e">아직 업무가 없어요.</p>';
 }
-const to=(w,i)=>{location.hash=W[w].id+'/'+W[w].versions[i].v};
+function time(){
+ const E=W.flatMap((w,n)=>[...w.versions.map((v,i)=>({w,n,v,i,at:v.date+' '+(v.time||''),o:i+.5})),...(w.sessions||[]).flatMap((x,i)=>[{w,n,at:x.start,t:'시작',o:i},...(x.end?[{w,n,at:x.end,t:'종료',o:i+.4}]:[])])]).sort((x,y)=>y.at.localeCompare(x.at)||x.n-y.n||y.o-x.o);let day='';
+ return E.map(({w,v,i,at,t})=>{const[d,h]=at.split(' '),D=d!==day?`<h2 class="day">${esc(dot(day=d))}</h2>`:'',T=h?esc(h)+' ':'';
+  return D+(t?`<p class="e">${T}<a href="#${esc(w.id)}">${esc(w.title)}</a> ${t}</p>`:`<p class="ver">${T}<a href="#${esc(w.id)}/${esc(v.v)}">${esc(w.title)} ${esc(v.v)}</a></p>`+(i?changes(w.versions,i):`<p class="e">첫 기록, 화면 ${v.items.length}개</p>`))}).join('')||'<p class="e">아직 기록이 없어요.</p>';
+}
+// 주소: 비어 있으면 업무 목록, #time 은 시간순, #업무id/버전 은 업무 하나
+function draw(){
+ const k=location.hash.slice(1),tm=k==='time',[id,ver]=k.split('/'),w=W.find(x=>x.id===id);
+ $('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=!w;
+ if(!w){$('o').innerHTML=tm?time():list();return}
+ const V=w.versions;let i=V.findIndex(x=>x.v===ver);if(i<0)i=V.length-1;cw=w;
+ $('hd').innerHTML=`<h2>${esc(w.title)}</h2>${st(w)}${(w.sessions||[]).map(x=>`<p class="ses">${ses(x)}</p>`).reverse().join('')}`;
+ $('v').hidden=!V.length;if(V.length)dv(V.map((v,n)=>[n,`${v.v} · ${dot(v.date)}`]).reverse(),i);
+ $('o').innerHTML=V.length?changes(V,i):'<p class="e">작업이 끝나면 바뀐 점이 여기에 나와요.</p>';
+}
 // 드롭다운: 목록 [값, 글자]와 선택값을 넘기면 그린다. 방향키, Enter, Esc로도 쓸 수 있다
 function dd(id,label,pick){
  const el=$(id),ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
@@ -90,9 +103,9 @@ function dd(id,label,pick){
  document.addEventListener('pointerdown',e=>{if(!el.contains(e.target))close()});
  return(list,v)=>{const had=el.contains(document.activeElement);el.innerHTML=`<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${esc(list.find(x=>x[0]===v)?.[1])}"><span>${esc(list.find(x=>x[0]===v)?.[1])}</span>${ico('M6 9l6 6 6-6')}</button><ul role="listbox" aria-label="${label}" hidden>${list.map(x=>`<li role="option" tabindex="-1" data-i="${x[0]}" aria-selected="${x[0]===v}"><span>${esc(x[1])}</span>${x[0]===v?ico('M5 12.5l4.5 4.5L19 7.5'):''}</li>`).join('')}</ul>`;if(had)el.querySelector('button').focus()};
 }
-let cw=0;const dw=dd('w','작업',n=>to(n,W[n].versions.length-1)),dv=dd('v','버전',n=>to(cw,n));
-$('home').onclick=e=>{const t=$('home'),b=t.getBoundingClientRect(),k=b.width/t.offsetWidth;t.style.setProperty('--x',e.detail?(e.clientX-b.left)/k+'px':'50%');t.style.setProperty('--y',e.detail?(e.clientY-b.top)/k+'px':'50%');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)to(0,W[0].versions.length-1)};
-$('bt').onclick=()=>{if(W.length)location.hash='time'};$('bw').onclick=()=>{if(W.length)to(0,W[0].versions.length-1)};addEventListener('hashchange',draw);
+let cw;const dv=dd('v','버전',n=>{location.hash=cw.id+'/'+cw.versions[n].v}),home=()=>{location.hash='';draw()};
+$('home').onclick=e=>{const t=$('home'),b=t.getBoundingClientRect(),k=b.width/t.offsetWidth;t.style.setProperty('--x',e.detail?(e.clientX-b.left)/k+'px':'50%');t.style.setProperty('--y',e.detail?(e.clientY-b.top)/k+'px':'50%');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)home()};
+$('bt').onclick=()=>{if(W.length)location.hash='time'};$('bw').onclick=()=>{if(W.length)home()};addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 (async()=>{try{const x=await get('index.json');file=x.figmaFile;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>({...v,...await get(`${w.id}/${v.v}.json`)})))})));draw()}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
 }
 </script></body></html>
