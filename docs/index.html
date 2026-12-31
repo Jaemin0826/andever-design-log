@@ -80,6 +80,8 @@ article{max-width:760px;padding:14px 0 20px}article dl{gap:6px}article dl div{di
 @media(min-width:701px){.app{transition:grid-template-columns .24s cubic-bezier(.2,.8,.2,1)}.app.fd{grid-template-columns:68px minmax(0,1fr)}.tab span{white-space:nowrap}.fd .br b,.fd .tab span,.fd #side{display:none}}@media(prefers-reduced-motion:reduce){.app{transition:none}}
 @media(max-width:700px){aside{align-items:center;padding-top:10px}.br{margin:0;padding-left:4px;flex:1}.br button{display:none}.br b{font-size:18px}.tab{padding:0 14px;gap:8px}}
 .nr{display:flex;margin-top:28px}.nr+main .grp:first-child{margin-top:20px}.nr+main .day:first-child{margin-top:22px}
+/* 마우스를 쓰는 기기에서만 기본 스크롤바를 자체 스크롤바로 바꾼다 */
+#sb{display:none}@media(hover:hover) and (pointer:fine){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}#sb{display:block;position:fixed;z-index:8;top:0;right:0;width:14px;touch-action:none}#sb::before{content:"";position:absolute;inset:0 4px 0 4px;border-radius:3px;background:#17181c2b;transition:background-color .15s,inset .15s}#sb:hover::before,#sb.on::before{inset:0 3px 0 2px;border-radius:5px;background:#17181c59}}
 /* 넓은 화면: 제목 오른쪽 끝에 버튼을 모은다. 순서는 주요 버튼, Figma, 상태, 더보기 */
 @media(min-width:1060px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
@@ -91,6 +93,7 @@ article{max-width:760px;padding:14px 0 20px}article dl{gap:6px}article dl div{di
 <dialog id="dk" aria-labelledby="dkt"><form method="dialog" id="fk"><h2 id="dkt">GitHub 연결</h2><p>업무를 저장하려면 이 브라우저를 한 번만 연결해 주세요. 보기만 할 때는 필요 없어요.</p><ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=design-log&contents=write">GitHub에서 토큰 만들기</a>를 열어요.</li><li>Repository access에서 Only select repositories를 누르고 andever-design-log만 골라요.</li><li>Permissions에서 Contents를 Read and write로 바꾸고 만들어요.</li></ol><label for="kt">토큰 붙여넣기</label><input id="kt" type="password" autocomplete="off" required><p>토큰은 이 브라우저에만 저장돼요. 다른 사람이나 채팅에 보내지 마세요.</p><p class="er" id="ke" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k">연결</button></div></form></dialog>
 <dialog id="dv" aria-labelledby="dvt"><form method="dialog" id="fv"><h2 id="dvt">버전 이름 수정</h2><label for="vi">이름</label><input id="vi" maxlength="40" autocomplete="off"><p>비워 두면 버전 번호로 보여요.</p><p class="er" id="vm" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k" id="vk">저장</button></div></form></dialog>
 <dialog id="dr" aria-labelledby="drt" aria-describedby="rt"><form method="dialog" id="fr"><h2 id="drt">업무를 삭제할까요?</h2><p id="rt"></p><p class="er" id="re" role="alert"></p><div class="act"><button type="button" class="b" data-x autofocus>취소</button><button class="b k dg" id="rs">삭제</button></div></form></dialog>
+<div id="sb" aria-hidden="true" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -223,6 +226,14 @@ function dd(id,label,pick){
 const fold=on=>{document.querySelector('.app').classList.toggle('fd',on);const b=$('fold');b.setAttribute('aria-expanded',!on);b.setAttribute('aria-label',on?'패널 펼치기':'패널 접기');for(const[i,t]of[['home','홈'],['new','새 업무']])on?$(i).title=t:$(i).removeAttribute('title')};
 try{fold(localStorage.getItem('panel')==='1')}catch{}
 $('fold').onclick=()=>{const on=!document.querySelector('.app').classList.contains('fd');fold(on);try{localStorage.setItem('panel',on?'1':'')}catch{}};
+// 자체 스크롤바: 화면 위에 떠 있어서 생기거나 없어져도 너비가 바뀌지 않는다
+{const b=$('sb'),R=document.documentElement,G=6;let y0=null,s0=0;
+ const size=()=>{const v=innerHeight,h=R.scrollHeight;return{v,h,t:Math.max(44,(v-2*G)*v/h)}};
+ const paint=()=>{const{v,h,t}=size();b.hidden=h<=v+1;b.style.height=t+'px';b.style.transform=`translateY(${G+(v-2*G-t)*Math.min(1,Math.max(0,scrollY/(h-v||1)))}px)`};
+ addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);new ResizeObserver(paint).observe(document.body);
+ b.onpointerdown=e=>{if(e.button)return;e.preventDefault();b.setPointerCapture(e.pointerId);y0=e.clientY;s0=scrollY;b.classList.add('on')};
+ b.onpointermove=e=>{if(y0===null)return;const{v,h,t}=size();scrollTo({top:s0+(e.clientY-y0)*(h-v)/(v-2*G-t),behavior:'instant'})};
+ b.onpointerup=b.onpointercancel=()=>{y0=null;b.classList.remove('on')}}
 let cw;const home=()=>{if(location.hash)location.hash='';else draw()};
 const ripple=(t,e)=>{const b=t.getBoundingClientRect(),k=b.width/t.offsetWidth;t.style.setProperty('--x',e.detail?(e.clientX-b.left)/k+'px':'50%');t.style.setProperty('--y',e.detail?(e.clientY-b.top)/k+'px':'50%');t.classList.remove('go');void t.offsetWidth;t.classList.add('go')};
 $('home').onclick=e=>{ripple($('home'),e);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});home()};
