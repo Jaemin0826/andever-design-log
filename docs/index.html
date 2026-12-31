@@ -10,7 +10,7 @@ aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab:hover,.tab[aria-current]{background:#f1f1f3}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
 .tab{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s}
-@media(hover:hover){.tab:hover{transform:scale(1.1);z-index:1}}
+@media(hover:hover){.tab:hover{transform:scale(1.05);z-index:1}}
 /* 누르면 왼쪽에서 오른쪽으로 번진 뒤 사라지는 그라디언트 */
 .tab::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,#e9e9ff00 4%,#e9e9ff 34%,#dedfff 50%,#e9e9ff 66%,#e9e9ff00 96%) 100% 0/300% 100% no-repeat}
 .tab.go::before{animation:sweep .95s cubic-bezier(.35,.1,.35,1)}.tab.go svg{animation:pop .4s ease-out}
