@@ -1,4 +1,4 @@
-name: Claude 부르기
+name: 시작·종료 처리
 on:
   push:
     branches: [main]
@@ -6,16 +6,18 @@ on:
 permissions:
   contents: write
 jobs:
-  wake:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: main
-      - run: node 자동화/깨우기.mjs
+      - run: python3 자동화/처리.py
         env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
           FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
           FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
           BEFORE: ${{ github.event.before }}

@@ -25,7 +25,10 @@
 - 시작·종료: 업무의 `sessions`에 `{"start": "2027-01-01 14:00", "end": "2027-01-01 18:30", "v": "v1.2"}`처럼 적는다. 작업 중이면 `end`를 비운다.
 - 사이트의 새 업무·시작·종료 버튼은 `index.json`을 바로 커밋한다. **직접 고치기 전에는 반드시 pull 한다.** 버튼을 쓰려면 이 레포의 Contents 쓰기 권한만 있는 토큰을 브라우저에 한 번 넣는다.
 - 버전 파일에 `"delta": true`를 넣으면 이전 버전과 비교하지 않고, 각 줄의 `from`(이전)과 `value`(이후)를 그대로 보여준다. `value`가 없으면 삭제, `from`이 없으면 추가.
-- 자동 처리: `index.json`의 `auto`가 `true`면 시작·종료 버튼이 요청(`job`)을 남기고, GitHub Actions(`자동화/깨우기.mjs`)가 Claude 예약 작업을 부른다. Claude는 `자동화/지침.md`대로 Figma를 읽고 결과(`draft`)를 올린다. 시작 기준은 암호화해서 `자동화/기준/`에 둔다.
+- 자동 처리: `index.json`의 `auto`가 `true`면 시작·종료 버튼이 요청(`job`)을 남기고, GitHub Actions(`자동화/처리.py`)가 Figma를 읽어 저장하고 비교한다. Claude 사용량은 들지 않는다. 결과(`draft`)는 확인한 뒤 올린다.
+- Claude로 정리: 누를 때만 Claude 예약 작업을 부른다. Claude는 `자동화/지침.md`대로 찾아 둔 변경점만 다듬는다.
+- Secrets: `FIGMA_TOKEN`(파일 내용 읽기), `CLAUDE_FIRE_URL`, `CLAUDE_FIRE_TOKEN`. 시작 기준은 `CLAUDE_FIRE_TOKEN`으로 암호화하므로, 이 값을 바꾸면 진행 중인 업무는 다시 시작해야 한다.
+- 시작·종료의 `version`은 비교 기준으로 쓸 Figma 버전 id다. 없으면 `자동화/기준/`의 파일을 쓴다.
 - 버전에 `"time": "14:30"`을 넣으면 같은 날 안에서도 시간 순서대로 나온다.
 
 - 새 버전: `docs/data/<작업>/<버전>.json`을 추가하고 `docs/data/index.json`의 `versions`에 한 줄 더한다. 지난 버전 파일은 고치지 않는다.
