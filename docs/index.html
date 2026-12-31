@@ -15,6 +15,8 @@ aside{padding:28px 8px;position:sticky;top:0;align-self:start}
 /* 누른 지점(--x, --y)에서 퍼진 뒤 사라지는 그라디언트 */
 .tab::before,.wi::before,#side .tr a::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#ffe9dc,#fff1e8 45%,#fff6f000)}
 .tab.go::before,.wi.go::before,#side .tr a.go::before{animation:spread .95s cubic-bezier(.2,.6,.3,1)}.tab.go svg{animation:pop .4s ease-out}
+/* 빛이 거의 사라진 뒤에 회색 배경이 서서히 들어온다 */
+.tab.go,.wi.go,#side .tr a.go{animation:settle .42s ease-out .6s backwards}@keyframes settle{from{background-color:#17181c00}}
 @keyframes spread{0%{opacity:1;transform:scale(.05)}50%{opacity:1}100%{opacity:0;transform:scale(1)}}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #d9480f;outline-offset:2px}
@@ -25,7 +27,7 @@ section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
-@media(prefers-reduced-motion:reduce){.tab.go::before,.wi.go::before,#side .tr a.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tab.go,.wi.go,#side .tr a.go,.tab.go::before,.wi.go::before,#side .tr a.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 #p{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.dd{position:relative;max-width:100%}
 .dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--soft);font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#17181c12}
