@@ -3,12 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
+:root{--soft:#17181c0a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.body{padding:32px clamp(16px,4vw,56px) 64px}
 aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tab:hover,.tab[aria-current]{background:#f1f1f3}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
+.tab:hover,.tab[aria-current]{background:var(--soft)}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
 .tab{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s}
 @media(hover:hover){.tab:hover{transform:scale(1.05);z-index:1}}
 /* 누른 지점(--x, --y)에서 퍼진 뒤 사라지는 그라디언트 */
@@ -28,10 +29,10 @@ del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 16px;border:1px solid #b9bcc6;border-radius:22px;background:#fff;cursor:pointer}nav [aria-pressed=true]{background:#17181c;color:#fff;border-color:#17181c}
 #p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}.dd{position:relative;max-width:100%}
-.dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:#f1f1f3;font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#e7e7ec}
+.dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--soft);font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#17181c12}
 .dd>button svg{width:16px;height:16px;flex:none;transition:transform .2s}.dd>[aria-expanded=true] svg{transform:rotate(180deg)}
 .dd ul{position:absolute;z-index:5;top:52px;left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 32px);max-height:320px;overflow-y:auto;margin:0;padding:8px;list-style:none;border-radius:22px;border:1px solid #ffffffb0;background:#fafafc99;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 12px 36px #17181c26,0 0 0 1px #17181c0d;transform-origin:20px 0;animation:open .18s cubic-bezier(.2,.8,.2,1)}
-.dd li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 14px;border-radius:15px;cursor:pointer}.dd li{outline:none}.dd li:hover{background:#5355e81a}.dd li:focus-visible{box-shadow:inset 0 0 0 2px #5355e8}.dd li[aria-selected=true]{font-weight:650}.dd li svg{width:18px;height:18px;flex:none;color:#5355e8}
+.dd li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 14px;border-radius:15px;cursor:pointer}.dd li{outline:none}.dd li:hover{background:var(--soft)}.dd li:focus-visible{box-shadow:inset 0 0 0 2px #5355e8}.dd li[aria-selected=true]{font-weight:650}.dd li svg{width:18px;height:18px;flex:none;color:#5355e8}
 @keyframes open{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dd ul{background:#fafafc}}@media(prefers-reduced-transparency:reduce){.dd ul{background:#fafafc}}[hidden]{display:none!important}
 .day{font-size:20px;margin-top:36px}.ver{padding:14px 0 12px;border-bottom:1px solid #17181c}.ver a{font-weight:650}
