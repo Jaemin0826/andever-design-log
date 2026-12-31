@@ -79,11 +79,12 @@ article{max-width:760px;padding:14px 0 20px}article dl{gap:6px}article dl div{di
 .br{display:flex;align-items:center;gap:8px;height:48px;margin-bottom:8px;padding-left:4px}.br button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#8a8e98;cursor:pointer}.br button:hover{background:var(--soft);color:#5d616b}.br svg{width:24px;height:24px}.br b{font-size:19px;font-weight:700;white-space:nowrap}aside{padding-top:16px}
 @media(min-width:701px){.app{transition:grid-template-columns .24s cubic-bezier(.2,.8,.2,1)}.app.fd{grid-template-columns:68px minmax(0,1fr)}.tab span{white-space:nowrap}.fd .br b,.fd .tab span,.fd #side{display:none}}@media(prefers-reduced-motion:reduce){.app{transition:none}}
 @media(max-width:700px){aside{align-items:center;padding-top:10px}.br{margin:0;padding-left:4px;flex:1}.br button{display:none}.br b{font-size:18px}.tab{padding:0 14px;gap:8px}}
+.nr{display:flex;margin-top:28px}.nr+main .grp:first-child{margin-top:20px}.nr+main .day:first-child{margin-top:22px}
 /* 넓은 화면: 제목 오른쪽 끝에 버튼을 모은다. 순서는 주요 버튼, Figma, 상태, 더보기 */
 @media(min-width:1060px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><div class="br"><button id="fold" aria-label="패널 접기" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M9.5 5v14"/></svg></button><b>앤에버전</b></div><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button><button class="tab" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>새 업무</span></button><div id="side"></div></aside><div class="body">
-<header id="h1"><h1>최근 활동</h1><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
+<header id="h1"><h1>최근 활동</h1></header><div id="c"></div><div class="nr" id="nr"><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></div>
 <div id="p" hidden><div id="hd"></div><div class="dd" id="s"></div></div>
 <main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <dialog id="dw" aria-labelledby="dwt"><form method="dialog" id="fw"><h2 id="dwt">새 업무</h2><label for="wn">업무 이름</label><input id="wn" maxlength="60" autocomplete="off" required><label for="wl">Figma 링크</label><input id="wl" type="url" autocomplete="off" placeholder="나중에 넣어도 돼요"><p>공개 사이트라 이름과 링크를 누구나 볼 수 있어요.</p><p class="er" id="we" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k" id="ws">만들기</button></div></form></dialog>
@@ -179,7 +180,7 @@ function cal(){
 // 좁은 화면에서는 가로로 밀어 본다. 처음엔 오늘이 보이게 오른쪽 끝에 둔다
 const slide=()=>{const g=$('gs');if(!g)return;g.scrollLeft=sx??g.scrollWidth;g.onscroll=()=>sx=g.scrollLeft};
 function list(){
- return cal()+ORD.map(k=>{const L=W.filter(w=>w.status===k).sort((a,b)=>last(b).localeCompare(last(a)));
+ return ORD.map(k=>{const L=W.filter(w=>w.status===k).sort((a,b)=>last(b).localeCompare(last(a)));
   return L.length?`<h2 class="grp">${k} ${L.length}</h2>`+L.map(w=>{const o=(w.sessions||[]).at(-1),v=w.versions.at(-1);return`<a class="wk" href="#${esc(w.id)}"><b>${esc(w.title)}</b><span class="n">${o?ses(o):v?`${esc(v.v)} · ${esc(dot(v.date))}`:'아직 기록 없음'}</span></a>`}).join(''):''}).join('')||'<p class="e">아직 업무가 없어요.</p>';
 }
 function time(){
@@ -197,8 +198,8 @@ const vn=v=>v.name||v.v,vlist=(w,i)=>`<h2 class="vh">버전 <span>${w.versions.l
 // 주소: 비어 있으면 업무 목록, #time 은 시간순, #업무id/버전 은 업무 하나
 function draw(){
  const k=location.hash.slice(1),tm=k==='time',[id,ver]=k.split('/'),w=W.find(x=>x.id===id);
- side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=!w;$('h1').hidden=!!w;
- if(!w){$('o').innerHTML=tm?time():list();slide();return}
+ side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=!w;for(const x of['h1','c','nr'])$(x).hidden=!!w;
+ if(!w){$('c').innerHTML=cal();$('o').innerHTML=tm?time():list();slide();return}
  const op=isOpen(w),V=w.versions;const rv=w.draft&&key()&&!busy(w);let i=V.findIndex(x=>x.v===ver);if(i<0&&!ver&&!rv)i=V.length-1;cw=w;
  $('hd').innerHTML=`<div class="tt"><h2>${esc(w.title)}</h2>${key()?'':st(w)}${(w.sessions||[]).slice(-1).map(x=>`<p class="ses">${ses({...x,v:''})}</p>`).join('')}${w.job?w.job.state==='failed'?`<p class="bad" role="alert">${esc(w.job.msg||'처리하지 못했어요.')}</p>`:`<p class="pr" role="status">${w.job.type==='start'?'Figma를 저장하고 있어요. 끝날 때까지 고치지 말고 기다려 주세요.':w.job.type==='tidy'?'Claude가 정리하고 있어요. 이 화면을 닫아도 괜찮아요.':'바뀐 점을 찾고 있어요. 이 화면을 닫아도 괜찮아요.'}</p>`:AUTO&&op&&!w.draft?'<p class="ok">저장이 끝났어요. 이제 작업하셔도 돼요.</p>':''}</div><div class="act">${busy(w)?'<button class="b" data-a="cancel">취소</button>':w.job?`<button class="b k" data-a="${w.job.type}">다시 시도</button><button class="b" data-a="cancel">취소</button>`:w.draft?'':`<button class="b k" data-a="${op?'end':'start'}">${op?'작업 종료':(w.sessions||[]).length?'다시 시작':'작업 시작'}</button>`}${figma(w.link)?`<a class="b" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(w.link)}">Figma 열기</a>`:''}<div class="dd mo"><button type="button" data-more aria-haspopup="menu" aria-expanded="false" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><div role="menu" aria-label="더보기" hidden>${mi('edit','수정','M4 20h4L19 9l-4-4L4 16zM13 7l4 4')}${busy(w)?'':mi('del','삭제','M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 11v5M13.8 11v5')}</div></div></div>`;
  $('s').hidden=!key();if(key())ds(Object.keys(ST).map((k,n)=>[n,k]),Object.keys(ST).indexOf(w.status));
@@ -276,10 +277,11 @@ const more=(on,f)=>{const m=menu();if(!m||m.hidden===!on)return;const b=$('hd').
 $('hd').onclick=e=>{if(e.target.closest('[data-more]'))more(menu().hidden,true);else act(e)};
 $('hd').onkeydown=e=>{const m=menu();if(!m||m.hidden)return;if(e.key==='Escape'){e.preventDefault();more(false,true)}else if(e.key==='Tab')more(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const L=[...m.children];L[(L.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mo'))more(false)});
-$('o').addEventListener('click',act);$('o').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?shown.add(k):shown.delete(k)},true);
+$('o').addEventListener('click',act);$('c').addEventListener('click',act);$('o').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?shown.add(k):shown.delete(k)},true);
 // 처리 중인 업무가 있으면 15초마다 새로 읽는다
 setInterval(async()=>{const B=W.filter(busy);if(!B.length||document.hidden||document.querySelector('dialog[open]'))return;try{const x=key()?(await pull()).data:await get('index.json');const D=B.filter(b=>{const n=x.works.find(y=>y.id===b.id);return n&&!busy(n)}).map(b=>x.works.find(y=>y.id===b.id));if(!D.length)return;await load(x);const n=D[0];toast(n.job?`${n.title}: 처리하지 못했어요.`:n.draft?`${n.title}: 바뀐 점을 확인해 주세요.`:`${n.title}: 이제 작업하셔도 돼요.`)}catch{}},15000);
-$('bt').onclick=()=>{location.hash='time'};$('bw').onclick=home;addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+// 업무별과 시간순은 대시보드 아래 목록만 바꾸므로 스크롤을 그대로 둔다
+const sw=h=>{history.replaceState(null,'',h||location.pathname+location.search);draw()};$('bt').onclick=()=>sw('#time');$('bw').onclick=()=>sw('');addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 async function load(x){file=x.figmaFile;AUTO=!!x.auto;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>v.items?v:({...v,...await get(`${w.id}/${v.v}.json`)})))})));draw()}
 // 연결한 브라우저는 GitHub에서 바로 읽는다. 사이트 반영에는 1~2분이 걸리기 때문이다
 (async()=>{try{let x;if(key())try{x=(await pull()).data}catch(e){if(e.code===401)setKey('')}await load(x||await get('index.json'))}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
