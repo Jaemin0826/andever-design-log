@@ -4,7 +4,17 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding:32px clamp(16px,4vw,56px) 64px}
+body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.body{padding:32px clamp(16px,4vw,56px) 64px}
+aside{padding:28px 12px;position:sticky;top:0;align-self:start}
+.tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tab:hover,.tab[aria-current]{background:#f1f1f3}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
+/* 누르면 왼쪽에서 오른쪽으로 번진 뒤 사라지는 그라디언트 */
+.tab::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,#e2e2ff00 8%,#e2e2ff 34%,#cbccff 50%,#e2e2ff 66%,#e2e2ff00 92%) 100% 0/300% 100% no-repeat}
+.tab.go::before{animation:sweep .8s cubic-bezier(.35,.1,.35,1)}.tab.go svg{animation:pop .4s ease-out}
+@keyframes sweep{from{opacity:1;background-position:100% 0}to{opacity:1;background-position:0 0}}
+@keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
+:focus-visible{outline:3px solid #5355e8;outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}a{color:#5355e8}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #17181c}
 h1{font-size:24px;line-height:1.3}select{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 12px;border:1px solid #b9bcc6;border-radius:8px;background:#fff}
@@ -12,14 +22,16 @@ section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
-@media(max-width:700px){section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 16px;border:1px solid #b9bcc6;border-radius:8px;background:#fff;cursor:pointer}nav [aria-pressed=true]{background:#17181c;color:#fff;border-color:#17181c}
 #p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}#p select{max-width:100%}[hidden]{display:none!important}
 .day{font-size:20px;margin-top:36px}.ver{padding:14px 0 12px;border-bottom:1px solid #17181c}.ver a{font-weight:650}
 </style></head><body>
+<div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button></aside><div class="body">
 <header><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">작업별</button><button id="bt">시간순</button></nav></header>
 <div id="p" hidden><select id="w" aria-label="작업"></select><select id="v" aria-label="버전"></select></div>
-<main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main>
+<main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -56,6 +68,7 @@ function draw(){
 }
 const to=(w,i)=>{location.hash=W[w].id+'/'+W[w].versions[i].v};
 $('w').onchange=e=>to(+e.target.value,W[+e.target.value].versions.length-1);$('v').onchange=e=>to(+$('w').value,+e.target.value);
+$('home').onclick=()=>{const t=$('home');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)to(0,W[0].versions.length-1)};
 $('bt').onclick=()=>{if(W.length)location.hash='time'};$('bw').onclick=()=>{if(W.length)to(0,W[0].versions.length-1)};addEventListener('hashchange',draw);
 (async()=>{try{const x=await get('index.json');file=x.figmaFile;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>({...v,...await get(`${w.id}/${v.v}.json`)})))})));$('w').innerHTML=W.map((w,i)=>`<option value="${i}">${esc(w.title)}</option>`).join('');draw()}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
 }
