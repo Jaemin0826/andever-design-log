@@ -19,7 +19,7 @@
 
 ## 버전 사이트
 
-`docs/` 폴더가 GitHub Pages로 열리는 사이트다. 버전 목록, 이전 버전과 비교, 화면별 이력을 보여준다.
+`docs/` 폴더가 GitHub Pages로 열리는 사이트다. 버전을 고르면 이전 버전에서 달라진 점만 보여준다.
 
 - 새 버전: `docs/data/<작업>/<버전>.json`을 추가하고 `docs/data/index.json`의 `versions`에 한 줄 더한다. 지난 버전 파일은 고치지 않는다.
 - 피그마 링크: `index.json`의 `figmaFile`에 파일 키를 넣으면 화면 번호가 링크로 바뀐다. 비워 두면 번호만 보인다.
