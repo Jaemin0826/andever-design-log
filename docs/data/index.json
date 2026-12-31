@@ -185,16 +185,20 @@
    "id": "wmybr92js",
    "title": "개인페이지 최신화 _ 내분석탭",
    "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=27090-218535",
-   "status": "대기중",
+   "status": "디자인중",
    "created": "2027-01-01 01:05",
-   "sessions": [],
+   "sessions": [
+    {
+     "start": "2027-01-01 01:19"
+    }
+   ],
    "versions": [],
-   "job": {
-    "type": "start",
-    "at": "2027-01-01 01:05",
-    "id": "mybr9907",
-    "state": "queued"
-   }
+   "log": [
+    {
+     "at": "2027-01-01 01:19",
+     "status": "디자인중"
+    }
+   ]
   }
  ]
 }
