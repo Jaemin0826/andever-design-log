@@ -177,6 +177,16 @@ class View:
             if self.T[p]['t'] == 'SECTION' and not AUTO.match(self.T[p]['n'].strip()): return self.T[p]['n'].strip()
             p = self.T[p]['p']
         t = self.text(k); return f'{quote(t)} 화면' if t else '이름 없는 화면'
+    def section(self, k):
+        p = self.T[k]['p']
+        while p in self.T:
+            if self.T[p]['t'] == 'SECTION' and not AUTO.match(self.T[p]['n'].strip()): return self.T[p]['n'].strip()
+            p = self.T[p]['p']
+        return ''
+    def label(self, k):
+        """시안 위에 놓은 제목·설명처럼 화면이 아닌 작은 요소"""
+        e = self.T[k]; s = e['s']
+        return e['p'] in self.T and e['t'] not in ('COMPONENT', 'INSTANCE') and (e['t'] == 'TEXT' or s.get('vis') == '숨김' or (s.get('w') or 0) < 300 or (s.get('h') or 0) < 500)
     def device(self, k):
         w = self.T[k]['s'].get('w') or 0
         return '모바일' if w <= 500 else '태블릿' if w <= 1100 else 'PC'
@@ -218,6 +228,21 @@ def edits(A, B, comp=False):
         if a.screen(k) in rs: continue
         L = pool.get(sig(a, k))
         if L: pair[k] = L.pop(0)
+    # 지우고 같은 이름으로 다시 놓은 화면도 이어서 비교한다
+    def match(k, q):
+        pair[k] = q; L = defaultdict(list)
+        for c in b.kids[q]: L[(B[c]['t'], B[c]['n'])].append(c)
+        for c in a.kids[k]:
+            M = L.get((A[c]['t'], A[c]['n']))
+            if M: match(c, M.pop(0))
+    if not comp:
+        L = defaultdict(list)
+        for q in fresh:
+            if not AUTO.match(B[q]['n'].strip()) and not b.label(q): L[(B[q]['n'].strip(), b.device(q))].append(q)
+        for k in gone:
+            M = L.get((A[k]['n'].strip(), a.device(k)))
+            if M: match(k, M.pop(0))
+        rs -= set(pair); as_ -= set(pair.values()); gone = [k for k in gone if k not in pair]; fresh = [k for k in fresh if k not in set(pair.values())]
     twin = set(pair.values())
     for k in A:
         q = k if k in B else pair.get(k)
@@ -245,7 +270,7 @@ def edits(A, B, comp=False):
         for k in L:
             if V.screen(k) in bag or V.T[k]['p'] in bag or k in (twin if new else pair): continue
             if V.T[k]['s'].get('vis') == '숨김': continue
-            s = V.screen(k); n = V.name(k)
+            s = V.screen(k); s = s if new else pair.get(s, s); n = V.name(k)
             put(s, '추가' if new else '삭제', None if new else n, n if new else None)
     return a, b, per, fresh, gone
 def draft(old, new):
@@ -286,8 +311,6 @@ def draft(old, new):
         for n, ks in g.items():
             v = f"{len(ks)}개 옵션" if '=' in V.T[ks[0]]['n'] else n.strip()
             add('공통: ' + n.strip(), [{'no': '원본', 'device': '컴포넌트', 'node': ks[0]}] if t else [], [('추가된 컴포넌트', None, v) if t else ('삭제된 컴포넌트', v, None)])
-    for k in fresh: add(b.title(k), [where(b, k)], [('새 화면', None, short(b.text(k) or b.title(k), 40))])
-    for k in gone: add(a.title(k), [], [('삭제된 화면', f'{a.title(k)} ({a.device(k)})', None)])
     # 여러 화면에서 똑같이 바뀐 것은 한 번만 적는다
     at = OrderedDict()
     for s, L in per.items():
@@ -297,6 +320,19 @@ def draft(old, new):
     for S, L in group.items():
         V = [(b if k in b.T else a, k) for k in S]; T = list(OrderedDict.fromkeys(v.title(k) for v, k in V))
         add(T[0] if len(T) == 1 else f'{T[0]} 외 {len(T) - 1}곳', [where(v, k) for v, k in V[:8]], L)
+    # 새 화면과 지운 화면은 섹션마다 한 번에 적는다
+    small = 0
+    for V, L, new_ in ((b, fresh, 1), (a, gone, 0)):
+        g = OrderedDict()
+        for k in L:
+            if V.label(k): small += 1
+            else: g.setdefault(V.section(k) or V.title(k), []).append(k)
+        for t, ks in g.items():
+            names = OrderedDict()
+            for k in ks: names.setdefault(f'{short(V.title(k), 44)} ({V.device(k)})', []).append(k)
+            v = [n + (f' {len(x)}개' if len(x) > 1 else '') for n, x in names.items()]
+            add(t, [where(V, k) for k in ks[:8]] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
     note = f'바뀐 곳이 많아 {MAX_LINES}줄까지만 보여요. 나머지 {used - MAX_LINES}줄은 빠졌어요.' if used > MAX_LINES else ''
+    if small: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small}개의 추가와 삭제는 적지 않았어요.').strip()
     names = list(OrderedDict.fromkeys(x['title'] for x in items))
     return {'summary': short(', '.join(names[:3]), 70) + (f' 외 {len(names) - 3}건' if len(names) > 3 else ''), 'note': note, 'items': items}
