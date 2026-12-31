@@ -11,10 +11,10 @@ aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab:hover,.tab[aria-current]{background:#f1f1f3}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
 .tab{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s}
 @media(hover:hover){.tab:hover{transform:scale(1.05);z-index:1}}
-/* 누르면 왼쪽에서 오른쪽으로 번진 뒤 사라지는 그라디언트 */
-.tab::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,#e9e9ff00 4%,#e9e9ff 34%,#dedfff 50%,#e9e9ff 66%,#e9e9ff00 96%) 100% 0/300% 100% no-repeat}
-.tab.go::before{animation:sweep .95s cubic-bezier(.35,.1,.35,1)}.tab.go svg{animation:pop .4s ease-out}
-@keyframes sweep{from{opacity:1;background-position:100% 0}to{opacity:1;background-position:0 0}}
+/* 누른 지점(--x, --y)에서 퍼진 뒤 사라지는 그라디언트 */
+.tab::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#d9daff,#e4e4ff 45%,#e9e9ff00)}
+.tab.go::before{animation:spread .95s cubic-bezier(.2,.6,.3,1)}.tab.go svg{animation:pop .4s ease-out}
+@keyframes spread{0%{opacity:1;transform:scale(.05)}50%{opacity:1}100%{opacity:0;transform:scale(1)}}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #5355e8;outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}a{color:#5355e8}
@@ -70,7 +70,7 @@ function draw(){
 }
 const to=(w,i)=>{location.hash=W[w].id+'/'+W[w].versions[i].v};
 $('w').onchange=e=>to(+e.target.value,W[+e.target.value].versions.length-1);$('v').onchange=e=>to(+$('w').value,+e.target.value);
-$('home').onclick=()=>{const t=$('home');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)to(0,W[0].versions.length-1)};
+$('home').onclick=e=>{const t=$('home'),b=t.getBoundingClientRect(),k=b.width/t.offsetWidth;t.style.setProperty('--x',e.detail?(e.clientX-b.left)/k+'px':'50%');t.style.setProperty('--y',e.detail?(e.clientY-b.top)/k+'px':'50%');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)to(0,W[0].versions.length-1)};
 $('bt').onclick=()=>{if(W.length)location.hash='time'};$('bw').onclick=()=>{if(W.length)to(0,W[0].versions.length-1)};addEventListener('hashchange',draw);
 (async()=>{try{const x=await get('index.json');file=x.figmaFile;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>({...v,...await get(`${w.id}/${v.v}.json`)})))})));$('w').innerHTML=W.map((w,i)=>`<option value="${i}">${esc(w.title)}</option>`).join('');draw()}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
 }
