@@ -64,6 +64,15 @@ article{max-width:760px;padding:16px 0 18px;border-bottom:1px solid #e3e5ea}arti
 .vc{flex:none;padding:1px 8px;border-radius:10px;background:var(--soft);font-size:13px;color:#5d616b}.vs{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;color:#5d616b}.vd{flex:none;font-size:14px;color:#5d616b}
 .ve{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#5d616b;cursor:pointer}.ve:hover{background:var(--soft);color:#17181c}.ve svg{width:18px;height:18px}.vo{padding:0 0 28px}.vo .sg{margin-top:10px}.vo .kd:first-child{padding-top:14px}
 @media(max-width:800px){.vb{flex-wrap:wrap;gap:2px 10px}.vb b{max-width:75%}.vb svg{order:1;margin-left:auto}.vs{order:2;flex:1 0 100%}.vd{order:3;flex:1 0 100%}}
+.cal{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);margin-top:20px;padding:26px 28px;border:1px solid #e8e9ed;border-radius:28px}.ch{display:flex;align-items:center;gap:2px;margin-bottom:14px}.ch h2{flex:1;font-size:20px}
+.ch button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.ch button:hover{background:var(--soft)}.ch button:disabled{opacity:.25;background:none;cursor:default}.ch svg{width:20px;height:20px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cw{padding-bottom:2px;text-align:center;font-size:13px;color:#5d616b}.dc{position:relative;display:grid;place-items:center;height:48px;padding:0;border:0;border-radius:14px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;color:#5d616b}
+.l0{background:#f5f5f7}.l1{background:#e2e3ff}.l2{background:#b9bbfc}.l3{background:#6668ea}.l4{background:#3a3cb4}button.dc{color:#17181c;font-weight:650;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1)}button.l3,button.l4{color:#fff}.dc.ft{background:none;color:#8a8e98}.dc[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #17181c}
+.td::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:currentColor}@media(hover:hover){button.dc:hover{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){button.dc{transition:none}button.dc:hover{transform:none}}
+.lg{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:14px;font-size:13px;color:#5d616b}.lg i{width:14px;height:14px;border-radius:5px}.lg i:first-of-type{margin-left:4px}.lg i:last-of-type{margin-right:4px}
+.cs{display:flex;flex-wrap:wrap;gap:12px 36px;padding:6px 0 20px;border-bottom:1px solid #e3e5ea}.cs div{display:block}.cs dt{font-size:14px}.cs dd{font-size:22px;font-weight:650;line-height:1.4}.cd h3{border:0;padding:20px 0 8px;font-size:16px}.cd ul{margin:0;padding:0;list-style:none}.cd>.n{padding-top:20px}
+.cd li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:7px 0;font-size:15px}.cd li span,.cd li em{font-size:14px;font-style:normal;color:#5d616b;font-variant-numeric:tabular-nums}.cd li a{color:inherit;text-decoration:none;font-weight:600}.cd li a:hover{text-decoration:underline}
+@media(max-width:1000px){.cal{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.cal{padding:18px 14px;border-radius:24px}.cg{gap:4px}.dc{height:44px;border-radius:12px}.cd li{grid-template-columns:minmax(0,1fr) auto}.cd li span{grid-column:1/3}}
 /* 넓은 화면: 제목 오른쪽 끝에 버튼을 모은다. 순서는 주요 버튼, Figma, 상태, 더보기 */
 @media(min-width:1060px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
@@ -136,8 +145,30 @@ const ST={'대기중':'','디자인중':'on','전달완료':'sent','정리완료
 // 시작·종료 한 번을 한 줄로. 같은 날 끝나면 종료는 시각만 적는다
 const ses=x=>{const a=dot(x.start),b=dot(x.end);return esc(!b?`${a} 시작, 작업 중`:a.slice(0,10)===b.slice(0,10)?`${a} ~ ${b.slice(11)}`:`${a} ~ ${b}`)+(x.v?` · ${esc(x.v)}`:'')};
 const last=w=>[...(w.sessions||[]).flatMap(x=>[x.start,x.end]),...(w.log||[]).map(x=>x.at),...w.versions.map(v=>v.date+(v.time?' '+v.time:'')),w.created].filter(Boolean).sort().pop()||'';
+// ---- 홈의 작업 달력: 시작~종료 시각으로 하루에 일한 시간을 센다 ----
+let mon='',day_='';const P2=n=>String(n).padStart(2,'0'),T0=t=>Date.parse(t.replace(' ','T')+'Z'),iso=n=>new Date(n).toISOString(),DAY=864e5;
+const hm=m=>{const h=Math.floor(m/60),x=m%60;return[h?h+'시간':'',x||!h?x+'분':''].filter(Boolean).join(' ')},wd=d=>'일월화수목금토'[new Date(d+'T00:00Z').getUTCDay()];
+function days(){
+ const D={},at=d=>D[d]??={min:0,rows:[]};
+ for(const w of W){
+  for(const x of w.sessions||[]){const a=T0(x.start),b=x.end?T0(x.end):T0(now()),long=b-a>432e5;
+   // 자정을 넘기면 날짜별로 나눈다. 12시간이 넘으면 실제로 일한 시간을 알 수 없어서 날짜만 표시한다
+   for(let t=a;;){const e=Math.min(b,(Math.floor(t/DAY)+1)*DAY),d=iso(t).slice(0,10),m=long?0:Math.round((e-t)/6e4),o=at(d);o.min+=m;
+    o.rows.push({w,at:iso(t).slice(11,16),to:e===b&&!x.end?'작업 중':long?(e===b?iso(e).slice(11,16):'계속'):iso(e).slice(11,16)==='00:00'?'24:00':iso(e).slice(11,16),m});if(e>=b)break;t=e}}
+  for(const v of w.versions)at(v.date).rows.push({w,v,at:v.time||''})}
+ return D}
+function cal(){
+ const D=days(),K=Object.keys(D).sort(),today=now().slice(0,10),cur=today.slice(0,7);if(!mon||mon>cur)mon=cur;
+ const first=(K[0]||today).slice(0,7),[y,m]=mon.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=new Date(Date.UTC(y,m-1,1)).getUTCDay(),M=K.filter(d=>d.startsWith(mon));
+ if(!day_.startsWith(mon)||!D[day_])day_=M.at(-1)||'';
+ const lv=d=>{const x=D[d];return!x?0:x.min<60?1:x.min<180?2:x.min<360?3:4},sum=M.reduce((a,d)=>a+D[d].min,0),vs=M.reduce((a,d)=>a+D[d].rows.filter(x=>x.v).length,0);
+ const step=k=>{const d=new Date(Date.UTC(y,m-1+k,1));return`${d.getUTCFullYear()}-${P2(d.getUTCMonth()+1)}`},ar=(k,t,d,off)=>`<button data-mon="${step(k)}" aria-label="${t}" ${off?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+ const cell=k=>{const d=`${mon}-${P2(k)}`,l=lv(d),c=`dc l${l}${d===today?' td':''}${d>today?' ft':''}`;return l?`<button class="${c}" data-day="${d}" aria-pressed="${d===day_}" aria-label="${m}월 ${k}일, ${D[d].min?hm(D[d].min)+' 작업':'기록 있음'}">${k}</button>`:`<span class="${c}">${k}</span>`};
+ const S=D[day_];
+ return`<div class="cal"><div class="cm"><div class="ch"><h2>${y}년 ${m}월</h2>${ar(-1,'이전 달','M15 6l-6 6 6 6',mon<=first)}${ar(1,'다음 달','M9 6l6 6-6 6',mon>=cur)}</div><div class="cg">${[...'일월화수목금토'].map(x=>`<span class="cw">${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({length:n},(_,i)=>cell(i+1)).join('')}</div><p class="lg" aria-hidden="true">적게 ${[0,1,2,3,4].map(l=>`<i class="l${l}"></i>`).join('')} 많이</p></div>
+ <div class="cd"><dl class="cs"><div><dt>작업 시간</dt><dd>${sum?hm(sum):'-'}</dd></div><div><dt>일한 날</dt><dd>${M.length}일</dd></div><div><dt>올린 버전</dt><dd>${vs}개</dd></div></dl>${S?`<h3>${+day_.slice(5,7)}월 ${+day_.slice(8)}일 ${wd(day_)}요일${S.min?` <span>${hm(S.min)}</span>`:''}</h3><ul>${[...S.rows].sort((a,b)=>a.at.localeCompare(b.at)).map(x=>`<li><span>${esc(x.v?x.at:`${x.at} ~ ${x.to}`)}</span><a href="#${esc(x.w.id)}${x.v?'/'+esc(x.v.v):''}">${esc(x.w.title)}</a>${x.v?`<em>${esc(vn(x.v))} 올림</em>`:x.m?`<em>${hm(x.m)}</em>`:''}</li>`).join('')}</ul>`:'<p class="n">이 달에는 아직 기록이 없어요.</p>'}</div></div>`}
 function list(){
- return ORD.map(k=>{const L=W.filter(w=>w.status===k).sort((a,b)=>last(b).localeCompare(last(a)));
+ return cal()+ORD.map(k=>{const L=W.filter(w=>w.status===k).sort((a,b)=>last(b).localeCompare(last(a)));
   return L.length?`<h2 class="grp">${k} ${L.length}</h2>`+L.map(w=>{const o=(w.sessions||[]).at(-1),v=w.versions.at(-1);return`<a class="wk" href="#${esc(w.id)}"><b>${esc(w.title)}</b><span class="n">${o?ses(o):v?`${esc(v.v)} · ${esc(dot(v.date))}`:'아직 기록 없음'}</span></a>`}).join(''):''}).join('')||'<p class="e">아직 업무가 없어요.</p>';
 }
 function time(){
@@ -203,6 +234,7 @@ $('fw').onsubmit=async e=>{e.preventDefault();const t=$('wn').value.trim(),l=$('
 const mark=(x,k)=>{if(x.status===k)return;x.status=k;(x.log??=[]).push({at:now(),status:k})};
 const ds=dd('s','상태',n=>{const k=Object.keys(ST)[n],w=cw;if(w.status===k)return;save(`${k}: ${w.title}`,L=>mark(one(L,w.id),k)).then(()=>toast(`상태를 ${k}로 바꿨어요.`)).catch(x=>fail(x))});
 const act=e=>{const c=e.target.closest('[data-cut]');if(c){const k=c.dataset.cut;cut.has(k)?cut.delete(k):cut.add(k);draw();[...document.querySelectorAll('[data-cut]')].find(x=>x.dataset.cut===k)?.focus({preventScroll:true});return}
+ const dm=e.target.closest('[data-mon],[data-day]');if(dm){const k=dm.dataset;if(k.mon)mon=k.mon;else day_=k.day;const q=k.day?`[data-day="${k.day}"]`:`[aria-label="${dm.getAttribute('aria-label')}"]`;draw();const n=document.querySelector(q);(n&&!n.disabled?n:document.querySelector('[data-mon]:not(:disabled)'))?.focus({preventScroll:true});return}
  const vb=e.target.closest('[data-ver]');if(vb){const k=vb.dataset.ver;history.replaceState(null,'',`#${cw.id}/${vb.getAttribute('aria-expanded')==='true'?'-':k}`);draw();document.querySelector(`[data-ver="${k}"]`)?.focus({preventScroll:true});return}
  const ve=e.target.closest('[data-vname]');if(ve){vx={id:cw.id,t:cw.title,v:ve.dataset.vname};$('vi').value=cw.versions.find(x=>x.v===vx.v).name||'';$('vi').placeholder=vx.v;$('vm').textContent='';$('dv').showModal();$('vi').select();return}
  const g=e.target.closest('[data-dev]');if(g){dev=g.dataset.dev;draw();document.querySelector(`[data-dev="${dev}"]`)?.focus({preventScroll:true});return}
