@@ -179,7 +179,13 @@
       }
      ]
     }
-   ]
+   ],
+   "job": {
+    "type": "start",
+    "at": "2027-01-01 02:02",
+    "id": "t6b368abe",
+    "state": "queued"
+   }
   },
   {
    "id": "wmybr92js",
