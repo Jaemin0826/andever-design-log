@@ -1,0 +1,21 @@
+name: Claude 부르기
+on:
+  push:
+    branches: [main]
+    paths: [docs/data/index.json]
+permissions:
+  contents: write
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: main
+      - run: node 자동화/깨우기.mjs
+        env:
+          FIRE_URL: ${{ secrets.CLAUDE_FIRE_URL }}
+          FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+          BEFORE: ${{ github.event.before }}
