@@ -6,7 +6,7 @@
 종료   도우미.py end   <업무id> <요청id> <draft.json>
 실패   도우미.py fail  <업무id> <요청id> "<안내 문구>"
 암호는 환경 변수 DESIGN_LOG_KEY로 넘긴다."""
-import sys, os, re, json, subprocess, datetime, base64
+import sys, os, re, json, subprocess, datetime, base64, zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'docs/data/index.json')
 def git(*a, ok=True):
@@ -17,9 +17,10 @@ def now(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hou
 def base(i): return os.path.join(ROOT, '자동화/기준', i + '.enc')
 def crypt(data, dec):
     if len(os.environ.get('DESIGN_LOG_KEY', '')) < 16: sys.exit('DESIGN_LOG_KEY가 없습니다.')
+    if not dec: data = zlib.compress(data, 9)
     p = subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-a', '-pass', 'env:DESIGN_LOG_KEY'] + (['-d'] if dec else ['-salt']), input=data, capture_output=True)
     if p.returncode: sys.exit('암호 처리 실패')
-    return p.stdout
+    return zlib.decompress(p.stdout) if dec and p.stdout[:1] == b'x' else p.stdout
 def find(d, i, j):
     w = next((x for x in d['works'] if x['id'] == i), None)
     if not w or (w.get('job') or {}).get('id') != j: sys.exit('취소되었거나 이미 처리한 요청입니다. 아무것도 하지 말고 끝내세요.')
