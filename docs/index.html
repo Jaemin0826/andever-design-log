@@ -13,8 +13,8 @@ aside{padding:28px 8px;position:sticky;top:0;align-self:start}
 .tab{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s}
 @media(hover:hover){.tab:hover{transform:scale(1.05);z-index:1}}
 /* 누른 지점(--x, --y)에서 퍼진 뒤 사라지는 그라디언트 */
-.tab::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#ffd9c2,#ffe7d8 45%,#fff0e600)}
-.tab.go::before{animation:spread .95s cubic-bezier(.2,.6,.3,1)}.tab.go svg{animation:pop .4s ease-out}
+.tab::before,.wi::before,#side .tr a::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#ffd9c2,#ffe7d8 45%,#fff0e600)}
+.tab.go::before,.wi.go::before,#side .tr a.go::before{animation:spread .95s cubic-bezier(.2,.6,.3,1)}.tab.go svg{animation:pop .4s ease-out}
 @keyframes spread{0%{opacity:1;transform:scale(.05)}50%{opacity:1}100%{opacity:0;transform:scale(1)}}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #d9480f;outline-offset:2px}
@@ -25,7 +25,7 @@ section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
-@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tab.go::before,.wi.go::before,#side .tr a.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 #p{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.dd{position:relative;max-width:100%}
 .dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--soft);font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#17181c12}
@@ -40,7 +40,7 @@ del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
 .ses{display:flex;flex-wrap:wrap;gap:2px 14px;color:#5d616b;font-size:15px;margin-top:4px}
 .grp{margin-top:24px;color:#5d616b;font-size:15px;font-weight:600}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;margin:0 -14px;padding:16px 14px;border-radius:18px;color:inherit;text-decoration:none}.wk:hover{background:var(--soft)}.wk b{font-size:17px}.wk .n{grid-column:1}.wk .st{grid-row:1/3;grid-column:2}
 aside{height:100vh;overflow:hidden auto;background:#fafafb}#new{margin-top:4px}#side{margin-top:18px;display:grid;gap:2px}#side h2{font-size:13px;color:#5d616b;font-weight:600;padding:0 14px 6px}
-.wi{display:flex;align-items:center;border-radius:20px}.wi:hover,.wi.cu{background:var(--soft)}#side a{display:flex;align-items:center;gap:12px;min-height:40px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35}#side a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wi a{flex:1;padding:8px 6px 8px 14px;border-radius:20px}.wi.cu a{font-weight:650}
+.wi,#side .tr a{position:relative;overflow:hidden;isolation:isolate}.wi{display:flex;align-items:center;border-radius:20px}.wi:hover,.wi.cu{background:var(--soft)}#side a{display:flex;align-items:center;gap:12px;min-height:40px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35}#side a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wi a{flex:1;padding:8px 6px 8px 14px;border-radius:20px}.wi.cu a{font-weight:650}
 .wi button{flex:none;display:flex;align-items:center;gap:3px;height:26px;margin-right:8px;padding:0 6px 0 9px;border:1px solid #e3e4e8;border-radius:13px;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#5d616b;cursor:pointer}.wi button:hover{border-color:#c9cbd2;color:var(--ink)}.wi svg{width:13px;height:13px;transition:transform .2s}.wi [aria-expanded=true] svg{transform:rotate(180deg)}
 /* 가지: 업무의 점 아래에서 내려와 버전마다 둥글게 꺾인다 */
 .tr{margin:0 0 6px;padding:0 0 0 17px;list-style:none}.tr li{position:relative;padding-left:20px}.tr li::before,.tr li::after{content:"";position:absolute;left:0;box-sizing:border-box;border:0 solid #d9dade}.tr li::before{top:calc(50% - 10px);width:13px;height:10px;border-width:0 0 1px 1px;border-bottom-left-radius:9px}.tr li::after{top:0;bottom:0;border-left-width:1px}.tr li:last-child::after{bottom:calc(50% + 10px)}
@@ -331,14 +331,16 @@ let gone;$('fr').onsubmit=async e=>{e.preventDefault();$('rs').disabled=true;$('
 // 더보기 메뉴: 바깥을 누르거나 Esc를 누르면 닫힌다
 const menu=()=>$('hd').querySelector('[role=menu]'),fit=()=>{const m=menu();m.style.cssText='';if(m.getBoundingClientRect().right>document.documentElement.clientWidth-12)m.style.cssText='left:auto;right:0;transform-origin:calc(100% - 20px) 0'};
 const more=(on,f)=>{const m=menu();if(!m||m.hidden===!on)return;const b=$('hd').querySelector('[data-more]');m.hidden=!on;b.setAttribute('aria-expanded',on);if(on){fit();m.querySelector('button').focus({preventScroll:true})}else if(f)b.focus()};
-$('side').onclick=e=>{const b=e.target.closest('[data-tree]');if(!b)return;const k=b.dataset.tree,on=b.getAttribute('aria-expanded')!=='true';setTree(k,on);if(on)grow=k;draw();document.querySelector(`[data-tree="${k}"]`)?.focus({preventScroll:true})};
+// 업무를 누르면 화면을 다시 그리므로, 그린 뒤 새로 생긴 줄에서 누른 자리의 빛을 퍼뜨린다
+let tap=null;const glow=()=>{if(!tap)return;const{h,e}=tap;tap=null;const a=[...$('side').querySelectorAll('a')].find(x=>x.getAttribute('href')===h);if(a)ripple(a.closest('.wi')||a,e)};
+$('side').onclick=e=>{const l=e.target.closest('a');if(l&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){tap={h:l.getAttribute('href'),e};if(decodeURIComponent(location.hash)===decodeURIComponent(tap.h))glow();return}const b=e.target.closest('[data-tree]');if(!b)return;const k=b.dataset.tree,on=b.getAttribute('aria-expanded')!=='true';setTree(k,on);if(on)grow=k;draw();document.querySelector(`[data-tree="${k}"]`)?.focus({preventScroll:true})};
 $('hd').onclick=e=>{if(e.target.closest('[data-more]'))more(menu().hidden,true);else act(e)};
 $('hd').onkeydown=e=>{const m=menu();if(!m||m.hidden)return;if(e.key==='Escape'){e.preventDefault();more(false,true)}else if(e.key==='Tab')more(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const L=[...m.children];L[(L.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.mo'))more(false)});
 $('o').addEventListener('click',act);$('c').addEventListener('click',act);$('o').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?shown.add(k):shown.delete(k)},true);
 // 처리 중인 업무가 있으면 15초마다 새로 읽는다
 setInterval(async()=>{const B=W.filter(busy);if(!B.length||document.hidden||document.querySelector('dialog[open]'))return;try{const x=key()?(await pull()).data:await get('index.json');const D=B.filter(b=>{const n=x.works.find(y=>y.id===b.id);return n&&!busy(n)}).map(b=>x.works.find(y=>y.id===b.id));if(!D.length)return;await load(x);const n=D[0];toast(n.job?`${n.title}: 처리하지 못했어요.`:n.draft?`${n.title}: 바뀐 점을 확인해 주세요.`:`${n.title}: 이제 작업하셔도 돼요.`)}catch{}},15000);
-addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+addEventListener('hashchange',()=>{draw();glow();scrollTo(0,0)});
 async function load(x){file=x.figmaFile;AUTO=!!x.auto;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>v.items?v:({...v,...await get(`${w.id}/${v.v}.json`)})))})));draw()}
 // 연결한 브라우저는 GitHub에서 바로 읽는다. 사이트 반영에는 1~2분이 걸리기 때문이다
 (async()=>{try{let x;if(key())try{x=(await pull()).data}catch(e){if(e.code===401)setKey('')}await load(x||await get('index.json'))}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
