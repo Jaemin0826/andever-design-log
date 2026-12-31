@@ -6,7 +6,7 @@
 :root{--soft:#17181c0a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.body{width:100%;max-width:1240px;margin:0 auto;padding:32px clamp(16px,4vw,56px) 64px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.body{width:100%;max-width:1240px;margin:0 auto;padding:20px clamp(16px,4vw,56px) 64px}
 aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab:hover,.tab[aria-current]{background:var(--soft)}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
@@ -19,16 +19,16 @@ aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #5355e8;outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}a{color:#5355e8}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #17181c}
-h1{font-size:24px;line-height:1.3}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;min-height:40px}
+h1{font-size:17px;line-height:1.4}
 section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid #e3e5ea}
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
 @media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 16px;border:1px solid #b9bcc6;border-radius:22px;background:#fff;cursor:pointer}nav [aria-pressed=true]{background:#17181c;color:#fff;border-color:#17181c}
-#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}.dd{position:relative;max-width:100%}
+nav{display:flex;gap:2px;padding:3px;border-radius:20px;background:var(--soft)}nav button{min-height:34px;padding:0 14px;border:0;border-radius:17px;background:none;font:inherit;font-size:14px;font-weight:600;color:#5d616b;cursor:pointer}nav [aria-pressed=true]{background:#fff;color:#17181c;box-shadow:0 1px 4px #17181c1f}
+#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.dd{position:relative;max-width:100%}
 .dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--soft);font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#17181c12}
 .dd>button svg{width:16px;height:16px;flex:none;transition:transform .2s}.dd>[aria-expanded=true] svg{transform:rotate(180deg)}
 .dd ul,.mo>div{position:absolute;z-index:5;top:52px;left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 32px);max-height:320px;overflow-y:auto;margin:0;padding:8px;list-style:none;border-radius:22px;border:1px solid #ffffffb0;background:#fafafc99;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 12px 36px #17181c26,0 0 0 1px #17181c0d;transform-origin:20px 0;animation:open .18s cubic-bezier(.2,.8,.2,1)}
@@ -36,10 +36,10 @@ nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;
 @keyframes open{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dd ul,.mo>div{background:#fafafc}}@media(prefers-reduced-transparency:reduce){.dd ul,.mo>div{background:#fafafc}}[hidden]{display:none!important}
 .day{font-size:20px;margin-top:36px}.ver{padding:14px 0 12px;border-bottom:1px solid #17181c}.ver a{font-weight:650}
-.back{flex-basis:100%;min-height:36px;display:flex;align-items:center;color:#5d616b;text-decoration:none;justify-self:start}.back:hover{color:#17181c}#hd{flex:1 1 300px}#hd h2{font-size:22px;line-height:1.35}#p{align-items:end;padding-bottom:18px;border-bottom:1px solid #e3e5ea}
+.back{min-height:36px;font-size:15px;display:flex;align-items:center;color:#5d616b;text-decoration:none;justify-self:start}.back:hover{color:#17181c}#hd{flex:1 1 300px}#hd h2{font-size:22px;line-height:1.35}#p{align-items:end;padding-bottom:18px;border-bottom:1px solid #e3e5ea}
 .st{display:inline-flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#a9adb8}.st.on::before{background:#5355e8}.st.end::before{background:#1a9c70}.st.sent::before{background:#d98a24}
 .ses{color:#5d616b;font-size:15px;margin-top:4px}
-.grp{margin-top:32px;color:#5d616b;font-size:15px;font-weight:600}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;margin:0 -14px;padding:16px 14px;border-radius:18px;color:inherit;text-decoration:none}.wk:hover{background:var(--soft)}.wk b{font-size:17px}.wk .n{grid-column:1}.wk .st{grid-row:1/3;grid-column:2}
+.grp{margin-top:24px;color:#5d616b;font-size:15px;font-weight:600}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;margin:0 -14px;padding:16px 14px;border-radius:18px;color:inherit;text-decoration:none}.wk:hover{background:var(--soft)}.wk b{font-size:17px}.wk .n{grid-column:1}.wk .st{grid-row:1/3;grid-column:2}
 aside{height:100vh;overflow:hidden auto;background:#fafafb}#new{margin-top:4px}#side{margin-top:18px;display:grid;gap:2px}#side h2{font-size:13px;color:#5d616b;font-weight:600;padding:0 18px 6px}
 #side a{display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 18px;border-radius:20px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35}#side a:hover,#side [aria-current]{background:var(--soft)}#side [aria-current]{font-weight:650}#side a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#side i{width:8px;height:8px;border-radius:50%;flex:none;background:#a9adb8}#side i.on{background:#5355e8}#side i.end{background:#1a9c70}#side i.sent{background:#d98a24}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.b{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--soft);cursor:pointer}.b:hover{background:#17181c12}.b.k{background:#17181c;color:#fff}.b.k:hover{background:#33353c}.b:disabled{opacity:.5;cursor:default}
@@ -61,8 +61,8 @@ article{max-width:760px;padding:16px 0 18px;border-bottom:1px solid #e3e5ea}arti
 .mo>div button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:15px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.mo>div button:hover{background:var(--soft)}.mo>div button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #5355e8}.mo>div svg{width:20px;height:20px;flex:none}.mo [data-a=del]{color:#b3341f}.b.dg{background:#b3341f}.b.dg:hover{background:#9a2b19}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button><button class="tab" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>새 업무</span></button><div id="side"></div></aside><div class="body">
-<header><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
-<div id="p" hidden><a class="back" href="#">← 업무 목록</a><div id="hd"></div><div class="dd" id="s"></div><div class="dd" id="v"></div></div>
+<header><h1 id="h1">디자인 변경점</h1><a class="back" id="bk" href="#" hidden>← 업무 목록</a><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
+<div id="p" hidden><div id="hd"></div><div class="dd" id="s"></div><div class="dd" id="v"></div></div>
 <main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <dialog id="dw" aria-labelledby="dwt"><form method="dialog" id="fw"><h2 id="dwt">새 업무</h2><label for="wn">업무 이름</label><input id="wn" maxlength="60" autocomplete="off" required><label for="wl">Figma 링크</label><input id="wl" type="url" autocomplete="off" placeholder="나중에 넣어도 돼요"><p>공개 사이트라 이름과 링크를 누구나 볼 수 있어요.</p><p class="er" id="we" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k" id="ws">만들기</button></div></form></dialog>
 <dialog id="dk" aria-labelledby="dkt"><form method="dialog" id="fk"><h2 id="dkt">GitHub 연결</h2><p>업무를 저장하려면 이 브라우저를 한 번만 연결해 주세요. 보기만 할 때는 필요 없어요.</p><ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=design-log&contents=write">GitHub에서 토큰 만들기</a>를 열어요.</li><li>Repository access에서 Only select repositories를 누르고 andever-design-log만 골라요.</li><li>Permissions에서 Contents를 Read and write로 바꾸고 만들어요.</li></ol><label for="kt">토큰 붙여넣기</label><input id="kt" type="password" autocomplete="off" required><p>토큰은 이 브라우저에만 저장돼요. 다른 사람이나 채팅에 보내지 마세요.</p><p class="er" id="ke" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k">연결</button></div></form></dialog>
@@ -144,7 +144,7 @@ const mi=(a,t,d)=>`<button type="button" role="menuitem" tabindex="-1" data-a="$
 // 주소: 비어 있으면 업무 목록, #time 은 시간순, #업무id/버전 은 업무 하나
 function draw(){
  const k=location.hash.slice(1),tm=k==='time',[id,ver]=k.split('/'),w=W.find(x=>x.id===id);
- side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=!w;
+ side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=$('bk').hidden=!w;$('h1').hidden=!!w;
  if(!w){$('o').innerHTML=tm?time():list();return}
  const op=isOpen(w),V=w.versions;let i=V.findIndex(x=>x.v===ver);if(i<0)i=V.length-1;cw=w;
  $('hd').innerHTML=`<h2>${esc(w.title)}</h2>${key()?'':st(w)}${(w.sessions||[]).map(x=>`<p class="ses">${ses(x)}</p>`).reverse().join('')}${w.job?w.job.state==='failed'?`<p class="bad" role="alert">${esc(w.job.msg||'처리하지 못했어요.')}</p>`:`<p class="pr" role="status">${w.job.type==='start'?'Figma를 저장하고 있어요. 끝날 때까지 고치지 말고 기다려 주세요.':w.job.type==='tidy'?'Claude가 정리하고 있어요. 이 화면을 닫아도 괜찮아요.':'바뀐 점을 찾고 있어요. 이 화면을 닫아도 괜찮아요.'}</p>`:AUTO&&op&&!w.draft?'<p class="ok">저장이 끝났어요. 이제 작업하셔도 돼요.</p>':''}<div class="act">${busy(w)?'<button class="b" data-a="cancel">취소</button>':w.job?`<button class="b k" data-a="${w.job.type}">다시 시도</button><button class="b" data-a="cancel">취소</button>`:w.draft?'':`<button class="b k" data-a="${op?'end':'start'}">${op?'작업 종료':(w.sessions||[]).length?'다시 시작':'작업 시작'}</button>`}${figma(w.link)?`<a class="b" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(w.link)}">Figma 열기</a>`:''}<div class="dd mo"><button type="button" data-more aria-haspopup="menu" aria-expanded="false" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><div role="menu" aria-label="더보기" hidden>${mi('edit','수정','M4 20h4L19 9l-4-4L4 16zM13 7l4 4')}${busy(w)?'':mi('del','삭제','M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 11v5M13.8 11v5')}</div></div></div>`;
