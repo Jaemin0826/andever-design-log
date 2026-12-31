@@ -47,7 +47,7 @@
    "id": "wmybr92js",
    "title": "개인페이지 최신화 _ 내분석탭",
    "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=27090-218535",
-   "status": "디자인중",
+   "status": "전달완료",
    "created": "2027-01-01 01:05",
    "sessions": [
     {
@@ -870,7 +870,13 @@
        ]
       }
      ],
-     "status": "디자인중"
+     "status": "전달완료",
+     "log": [
+      {
+       "at": "2027-01-01 03:25",
+       "status": "전달완료"
+      }
+     ]
     }
    ],
    "log": [
