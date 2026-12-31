@@ -307,7 +307,7 @@ def draft(old, new):
         for (l, f, t), ks in by.items():
             var = N[ks[0]]['n'] if ks[0] in N else ''
             lines.append((l + (f' ({short(var, 40)})' if len(ks) == 1 and total > 1 and "=" in var else f' ({len(ks)}개 옵션)' if len(ks) < total else ''), f, t))
-        top = V[0][0]; add('공통: ' + name.strip(), [{'no': '원본', 'device': f'컴포넌트, 쓰는 화면 {len(hit)}개', 'node': top}] + [where(b, k) for k in list(hit)[:5]], lines)
+        top = V[0][0]; add('공통: ' + name.strip(), [{'no': '원본', 'device': f'컴포넌트, 쓰는 화면 {len(hit)}개', 'node': top}] + [where(b, k) for k in hit], lines)
     for V, L, t in ((cb, cnew, 1), (ca, cgone, 0)):
         g = OrderedDict()
         for k in L: g.setdefault(full(V, k), []).append(k)
@@ -322,7 +322,7 @@ def draft(old, new):
     for x, S in at.items(): group.setdefault(tuple(S), []).append(x)
     for S, L in group.items():
         V = [(b if k in b.T else a, k) for k in S]; T = list(OrderedDict.fromkeys(v.title(k) for v, k in V))
-        add(T[0] if len(T) == 1 else f'{T[0]} 외 {len(T) - 1}곳', [where(v, k) for v, k in V[:8]], L)
+        add(T[0] if len(T) == 1 else f'{T[0]} 외 {len(T) - 1}곳', [where(v, k) for v, k in V], L)
     # 새 화면과 지운 화면은 섹션마다 한 번에 적는다
     small = 0
     for V, L, new_ in ((b, fresh, 1), (a, gone, 0)):
@@ -334,7 +334,7 @@ def draft(old, new):
             names = OrderedDict()
             for k in ks: names.setdefault(f'{short(V.title(k), 44)} ({V.device(k)})', []).append(k)
             v = [n + (f' {len(x)}개' if len(x) > 1 else '') for n, x in names.items()]
-            add(t, [where(V, k) for k in ks[:8]] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
+            add(t, [where(V, k) for k in ks] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
     note = f'바뀐 곳이 많아 {MAX_LINES}줄까지만 보여요. 나머지 {used - MAX_LINES}줄은 빠졌어요.' if used > MAX_LINES else ''
     if small: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small}개의 추가와 삭제는 적지 않았어요.').strip()
     names = list(OrderedDict.fromkeys(x['title'] for x in items))
