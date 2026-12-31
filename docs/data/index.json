@@ -22,10 +22,23 @@
    "id": "wmybpd4v0",
    "title": "테스트 업무",
    "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=28348-78578&p=f&t=5FB0vL6X1rfYPgkP-11",
-   "status": "대기",
+   "status": "종료",
    "created": "2027-01-01 00:12",
-   "sessions": [],
-   "versions": []
+   "sessions": [
+    {
+     "start": "2027-01-01 00:15",
+     "end": "2027-01-01 00:17",
+     "v": "v1.0"
+    }
+   ],
+   "versions": [
+    {
+     "v": "v1.0",
+     "date": "2027-01-01",
+     "time": "00:17",
+     "summary": "영상 플레이어 크기 옵션 교체, 이용권 영역 위 빈 박스 삭제"
+    }
+   ]
   }
  ]
 }

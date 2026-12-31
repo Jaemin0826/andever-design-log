@@ -1,0 +1,55 @@
+{
+ "delta": true,
+ "items": [
+  {
+   "id": "player",
+   "title": "영상 플레이어",
+   "screens": [
+    {
+     "no": "영상 상세",
+     "device": "PC",
+     "node": "28348:79771"
+    },
+    {
+     "no": "영상 상세",
+     "device": "모바일",
+     "node": "28348:80104"
+    }
+   ],
+   "spec": [
+    {
+     "label": "PC 크기",
+     "from": "size=lg",
+     "value": "size=sm"
+    },
+    {
+     "label": "모바일 크기",
+     "from": "size=sm",
+     "value": "size=lg"
+    }
+   ]
+  },
+  {
+   "id": "ticket",
+   "title": "이용권 영역",
+   "screens": [
+    {
+     "no": "영상 상세",
+     "device": "PC",
+     "node": "28348:79771"
+    },
+    {
+     "no": "영상 상세",
+     "device": "모바일",
+     "node": "28348:80104"
+    }
+   ],
+   "spec": [
+    {
+     "label": "위쪽 빈 박스",
+     "from": "Modal 컴포넌트"
+    }
+   ]
+  }
+ ]
+}

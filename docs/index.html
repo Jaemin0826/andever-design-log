@@ -67,6 +67,7 @@ const diff=(a,b)=>{const m=x=>Object.fromEntries(x.spec.map(s=>[s.label,s.value]
  return[...new Set([...Object.keys(A),...Object.keys(B)])].filter(l=>A[l]!==B[l]).map(l=>[l,!(l in A)?`<ins>${esc(B[l])}</ins> (추가)`:!(l in B)?`<del>${esc(A[l])}</del> (삭제)`:`<del>${esc(A[l])}</del> → <ins>${esc(B[l])}</ins>`])};
 // 한 버전에서 달라진 화면. 첫 버전은 전체 내용을 보여준다
 function changes(V,i){
+ if(V[i].delta)return V[i].items.map(x=>box(x,'',x.spec.map(s=>[s.label,s.from===undefined?`<ins>${esc(s.value)}</ins> (추가)`:s.value===undefined?`<del>${esc(s.from)}</del> → <ins>삭제</ins>`:`<del>${esc(s.from)}</del> → <ins>${esc(s.value)}</ins>`]))).join('')||'<p class="e">달라진 점이 없어요.</p>';
  const b=V[i].items,a=V[i-1]?.items;let h='';const num=[];
  for(const x of b){const o=a?.find(y=>y.id===x.id);if(!o){h+=box(x,a?' (새 화면)':'',all(x));continue}
   const d=diff(o,x);if(d.length)h+=box(x,'',d);
@@ -86,7 +87,7 @@ function list(){
 function time(){
  const E=W.flatMap((w,n)=>[...w.versions.map((v,i)=>({w,n,v,i,at:v.date+' '+(v.time||''),o:i+.5})),...(w.sessions||[]).flatMap((x,i)=>[{w,n,at:x.start,t:'시작',o:i},...(x.end?[{w,n,at:x.end,t:'종료',o:i+.4}]:[])])]).sort((x,y)=>y.at.localeCompare(x.at)||x.n-y.n||y.o-x.o);let day='';
  return E.map(({w,v,i,at,t})=>{const[d,h]=at.split(' '),D=d!==day?`<h2 class="day">${esc(dot(day=d))}</h2>`:'',T=h?esc(h)+' ':'';
-  return D+(t?`<p class="e">${T}<a href="#${esc(w.id)}">${esc(w.title)}</a> ${t}</p>`:`<p class="ver">${T}<a href="#${esc(w.id)}/${esc(v.v)}">${esc(w.title)} ${esc(v.v)}</a></p>`+(i?changes(w.versions,i):`<p class="e">첫 기록, 화면 ${v.items.length}개</p>`))}).join('')||'<p class="e">아직 기록이 없어요.</p>';
+  return D+(t?`<p class="e">${T}<a href="#${esc(w.id)}">${esc(w.title)}</a> ${t}</p>`:`<p class="ver">${T}<a href="#${esc(w.id)}/${esc(v.v)}">${esc(w.title)} ${esc(v.v)}</a></p>`+(i||v.delta?changes(w.versions,i):`<p class="e">첫 기록, 화면 ${v.items.length}개</p>`))}).join('')||'<p class="e">아직 기록이 없어요.</p>';
 }
 const isOpen=w=>{const x=(w.sessions||[]).at(-1);return!!x&&!x.end},figma=u=>/^https:\/\/(www\.)?figma\.com\//.test(u||'');
 function side(w){w?$('home').removeAttribute('aria-current'):$('home').setAttribute('aria-current','page');
