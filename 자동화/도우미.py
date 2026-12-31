@@ -6,7 +6,7 @@
 종료   도우미.py end   <업무id> <요청id> <draft.json>
 실패   도우미.py fail  <업무id> <요청id> "<안내 문구>"
 암호는 환경 변수 DESIGN_LOG_KEY로 넘긴다."""
-import sys, os, re, json, subprocess, datetime
+import sys, os, re, json, subprocess, datetime, base64
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'docs/data/index.json')
 def git(*a, ok=True):
@@ -24,12 +24,33 @@ def find(d, i, j):
     w = next((x for x in d['works'] if x['id'] == i), None)
     if not w or (w.get('job') or {}).get('id') != j: sys.exit('취소되었거나 이미 처리한 요청입니다. 아무것도 하지 말고 끝내세요.')
     return w
+def lzw(b, size):
+    """figma-읽기.js의 압축을 푼다. 9~16비트 LZW, 256은 사전 초기화"""
+    out = bytearray(); acc = nb = pos = 0; w = 9; enc = 257; D = {}; prev = None; lit = 0
+    def get():
+        nonlocal acc, nb, pos
+        while nb < w: acc = (acc << 8) | b[pos]; pos += 1; nb += 8
+        nb -= w; v = acc >> nb; acc &= (1 << nb) - 1; return v
+    while len(out) < size:
+        if lit:
+            out.append(get()); assert get() == 256
+            w = 9; enc = 257; D = {}; prev = None; lit = 0; continue
+        k = get(); e = bytes([k]) if k < 256 else D.get(k)
+        if e is None: e = prev + prev[:1]
+        out += e
+        if prev is not None: D[256 + len(D) + 1] = prev + e[:1]
+        prev = e; enc += 1
+        if enc > 2 ** w and w < 16: w += 1
+        if enc >= 65535: lit = 1
+    if len(out) != size: sys.exit('압축을 풀지 못했습니다.')
+    return out.decode('utf-8')
 def read(files):
     """나눠 읽은 결과를 합치고 빠진 부분이 없는지 확인한다"""
     G = {}
     for f in files:
         L = [l for l in open(f, encoding='utf-8').read().split('\n') if l.strip()]
-        m = re.match(r'NEXT (\w+) START (\d+) TOTAL (\d+)$', L[0].strip())
+        m = re.match(r'NEXT (\w+) START (\d+) TOTAL (\d+)(?: LZW (\d+))?', L[0].strip())
+        if m and m[4]: L = L[:1] + [l for l in lzw(base64.b64decode(L[1].strip()), int(m[4])).split('\n') if l]
         if not m: sys.exit(f'{f}: 읽기 결과 형식이 아닙니다.')
         k = 'COMP' if len(L) > 1 and L[1].split('\t')[1] == 'COMP' else 'PAGE'
         G.setdefault(k, []).append((int(m[2]), m[1], int(m[3]), L[1:]))
@@ -37,9 +58,9 @@ def read(files):
     for k, P in G.items():
         P.sort(); at = 0
         for s, nx, tot, rows in P:
-            if s != at: sys.exit(f'{k}: {at}번째부터 빠졌습니다.')
-            at += len(rows)
-        if P[-1][1] != 'END' or at != P[-1][2]: sys.exit(f'{k}: 끝까지 읽지 않았습니다 ({at}/{P[-1][2]}).')
+            if s > at: sys.exit(f'{k}: {at}번째부터 {s}번째 앞까지 빠졌습니다. START={at}로 더 읽으세요.')
+            at = max(at, s + len(rows))
+        if at != P[-1][2] or len({t for _, _, t, _ in P}) > 1: sys.exit(f'{k}: 끝까지 읽지 않았습니다 ({at}/{P[-1][2]}).')
         out[k] = {r.split('\t')[0]: r.split('\t')[1:] for _, _, _, R in P for r in R}
     for k in ('PAGE', 'COMP'):
         if not out.get(k): sys.exit(f'{k} 결과가 없습니다.')
@@ -54,7 +75,13 @@ def update(i, j, msg, fn, extra=()):
         if git('push', '-q', 'origin', 'HEAD:main', ok=False): print('반영 완료'); return
     sys.exit('푸시하지 못했습니다.')
 def show(a, b):
-    out = []; name = lambda r: f'{r[0]} "{r[1]}"'
+    out = []; new = lambda g: any(len(v) > 5 for v in g['PAGE'].values())
+    if new(b) and not new(a):  # 예전 방식으로 저장한 기준: 컴포넌트 안쪽은 비교하지 않는다
+        a['PAGE'] = {k: v for k, v in a['PAGE'].items() if not k.startswith('I')}
+        for v in b['PAGE'].values(): del v[5:]
+        for g in (a, b):
+            for v in g['PAGE'].values(): v[3] = 'HIDDEN' if v[3].startswith('HIDDEN') else re.sub(r'( c\d+:\d+=.{40}).*', r'\1', v[3])
+        out.append('(시작 기준이 예전 방식이라 컴포넌트 안쪽에서 고친 문구나 색은 비교하지 못했습니다. note에 적으세요.)')
     for k in ('PAGE', 'COMP'):
         A, B = a[k], b[k]; rm = [x for x in A if x not in B]; ad = [x for x in B if x not in A]
         up = lambda T, x: T[x][4] if k == 'PAGE' and len(T[x]) > 4 else ''
@@ -72,10 +99,17 @@ def show(a, b):
         for x in A:
             if x not in B or A[x] == B[x]: continue
             p, q = A[x], B[x]
-            if k == 'PAGE' and p[3] == q[3] and p[1] == q[1] and p[4] == q[4]:
+            if k == 'PAGE' and p[3] == q[3] and p[1] == q[1] and p[4:] == q[4:]:
                 geo += 1
                 if x.startswith('I') or p[2].split()[2:] == q[2].split()[2:]: continue
                 out.append(f'[크기만] {x} {path(B, x)} | {p[2]} → {q[2]}'); continue
+            if k == 'PAGE' and len(p) > 5 and len(q) > 5 and p[5] != q[5]:
+                U = [dict(e.split('~', 1) for e in t[5].split('¦') if '~' in e) for t in (p, q)]
+                out.append(f'[컴포넌트 안쪽 변경] {x} {path(B, x)} |{q[3][-90:]}')
+                if p[3] == q[3]:
+                    for e in dict.fromkeys([*U[0], *U[1]]):
+                        if U[0].get(e) != U[1].get(e): out.append(f"   {U[0].get(e, '(원본 그대로)')} → {U[1].get(e, '(원본 그대로)')}")
+                if p[:5] == q[:5] or (p[1] == q[1] and p[3] == q[3]): continue
             out.append(f'[변경] {x} {path(B, x) if k == "PAGE" else q[1]}\n   전: {p[1]} | {p[2]} | {p[3]}\n   후: {q[1]} | {q[2]} | {q[3]}' + ('\n   (컴포넌트 안쪽도 바뀜)' if k == 'COMP' and p[-1] != q[-1] else ''))
         if geo: out.append(f'(위치나 크기만 바뀐 요소 {geo}개)')
         if k == 'COMP':
