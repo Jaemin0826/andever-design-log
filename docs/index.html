@@ -9,9 +9,11 @@ body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pre
 aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab:hover,.tab[aria-current]{background:#f1f1f3}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
+.tab{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s}
+@media(hover:hover){.tab:hover{transform:scale(1.1);z-index:1}}
 /* 누르면 왼쪽에서 오른쪽으로 번진 뒤 사라지는 그라디언트 */
-.tab::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,#e2e2ff00 8%,#e2e2ff 34%,#cbccff 50%,#e2e2ff 66%,#e2e2ff00 92%) 100% 0/300% 100% no-repeat}
-.tab.go::before{animation:sweep .8s cubic-bezier(.35,.1,.35,1)}.tab.go svg{animation:pop .4s ease-out}
+.tab::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(90deg,#e9e9ff00 4%,#e9e9ff 34%,#dedfff 50%,#e9e9ff 66%,#e9e9ff00 96%) 100% 0/300% 100% no-repeat}
+.tab.go::before{animation:sweep .95s cubic-bezier(.35,.1,.35,1)}.tab.go svg{animation:pop .4s ease-out}
 @keyframes sweep{from{opacity:1;background-position:100% 0}to{opacity:1;background-position:0 0}}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #5355e8;outline-offset:2px}
@@ -22,7 +24,7 @@ section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
-@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 16px;border:1px solid #b9bcc6;border-radius:22px;background:#fff;cursor:pointer}nav [aria-pressed=true]{background:#17181c;color:#fff;border-color:#17181c}
 #p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}#p select{max-width:100%}[hidden]{display:none!important}
