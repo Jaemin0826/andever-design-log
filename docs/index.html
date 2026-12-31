@@ -3,65 +3,87 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
-:root{--bg:#141418;--up:#1e1e25;--line:#33333e;--ink:#f4f4f7;--sub:#b1b1bd;--p:#6A6CFF;--pt:#a9aaff;--q:#ffc46b;--ok:#7fd6b0;--no:#ff9c8a}
+:root{--ink:#17181c;--sub:#5d616b;--shell:#e6e8ec;--main:#f5f6f8;--card:#fff;--line:#dfe1e7;--p:#5355e8;--dev:#5355e8;--ask:#a85a00;--des:#0b7a55;--no:#b3341f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.w{max-width:1160px;margin:auto;padding-inline:20px}a{color:var(--pt)}h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
-:focus-visible{outline:3px solid var(--pt);outline-offset:2px}[hidden]{display:none!important}
-button{font-family:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;background:none;border:1px solid var(--line);padding:0 16px}
-header{background:#4d4fd6;color:#fff}header .w{padding-block:32px 28px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em}header p{margin-top:10px}
-.g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-block:32px 72px}
-aside{position:sticky;top:24px;align-self:start}aside h2{font-size:15px;color:var(--sub);font-weight:600;margin-bottom:10px}
-#vs{display:grid;gap:8px}#vs button{text-align:left;padding:12px 14px;display:grid;gap:3px;font-weight:400;line-height:1.45}
-#vs b{font-size:19px}#vs small{font-size:14px;color:var(--sub)}#vs [aria-current]{border-color:var(--p);background:#25264a}#vs [aria-current] small{color:#d3d4ff}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tabs [aria-pressed=true]{background:var(--ink);color:#141418;border-color:var(--ink)}
-.sum{margin-top:18px;font-size:19px;font-weight:600;line-height:1.45}
-article{padding-block:30px;border-bottom:1px solid var(--line)}article:last-child{border:0}
-h3{font-size:24px;line-height:1.3;letter-spacing:-.01em}.d{color:var(--sub);margin-top:4px}
-dl{margin-top:16px;display:grid;gap:1px;border-radius:12px;overflow:hidden}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;background:var(--up);padding:11px 16px}dt{color:var(--sub)}
-.t{margin-top:16px;display:grid;gap:7px}.t li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.t b{font-weight:700}
-.개발{color:var(--pt)}.결정{color:var(--q)}.디자인,.해결{color:var(--ok)}.추가{color:var(--q)}
-.scr{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--sub)}
-del{color:var(--no)}ins{color:var(--ok);text-decoration:none;font-weight:600}
-details{margin-top:14px}summary{cursor:pointer;color:var(--pt);min-height:44px;display:flex;align-items:center;font-weight:600}details li{padding:8px 0;border-top:1px solid var(--line)}
-.e{padding:36px 0;color:var(--sub)}
-@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:22px}aside{position:static}dl div{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:14px}}
+body{margin:0;color-scheme:light;color:var(--ink);background:#4f9f4c;font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}a{color:var(--p)}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.app{max-width:1280px;min-height:calc(100vh - 56px);margin:28px auto;width:calc(100% - 56px);background:var(--shell);border-radius:26px;padding:14px;display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px;box-shadow:0 24px 70px #10301855}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:2px 4px}
+.top b{background:var(--p);color:#fff;border-radius:11px;padding:7px 12px;font-weight:800}.top span{background:var(--main);border-radius:99px;padding:7px 16px;font-weight:600}.top i{color:#9a9eaa;font-style:normal}
+nav{padding:6px 4px;align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}
+nav label,nav h2{display:block;font-size:14px;font-weight:600;color:var(--sub);margin:18px 8px 6px}
+#q,#ver{width:100%;height:44px;border:0;border-radius:12px;padding:0 14px;background:#d9dce2}#ver{background:var(--card);font-weight:600}
+#q::placeholder{color:#5d616b}
+nav button{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:11px;color:#474b55;font-weight:500}
+nav button:hover{background:#dcdfe5}nav button[aria-current]{background:#d2d5dd;color:var(--ink);font-weight:650}
+nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav em{margin-left:auto;font-style:normal;font-size:14px;color:var(--sub)}
+main{background:var(--main);border-radius:18px;padding:30px clamp(16px,3vw,36px) 44px}
+h1{font-size:clamp(28px,4vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.025em}.lead{color:var(--sub);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:24px}
+.c{background:var(--card);border-radius:18px;padding:20px;grid-column:span 6}.c.a{grid-column:1/-1}.c.s{grid-column:span 4}
+.c h2,.c h3{font-size:17px;font-weight:650;line-height:1.35}.big{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-top:10px}.mut{color:var(--sub);font-size:15px}
+.bars{margin-top:14px;display:grid;gap:12px}.bars div{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:10px;align-items:center}.bars i{height:14px;border-radius:5px;display:block}.bars u{text-decoration:none;background:#eceef2;border-radius:5px}.bars b{text-align:right}
+.ls{margin-top:10px}.ls li{border-top:1px solid var(--line);padding:11px 0}.ls li:first-child{border:0}
+.ls button{width:100%;padding:0;min-height:44px;display:block}.ls button:hover b{color:var(--p)}
+.t{margin-top:10px;display:grid;gap:8px}.t li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}
+.k{font-weight:700}.개발{color:var(--dev)}.결정,.추가{color:var(--ask)}.디자인,.해결{color:var(--des)}
+dl{margin-top:12px;display:grid;gap:6px}dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;background:var(--main);border-radius:10px;padding:10px 14px}dt{color:var(--sub)}
+del{color:var(--no)}ins{color:var(--des);text-decoration:none;font-weight:650}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.f button{min-height:44px;padding:0 16px;border-radius:99px;background:#e4e6eb;font-weight:600}.f [aria-pressed=true]{background:var(--ink);color:#fff}
+.scr{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.e{margin-top:28px;color:var(--sub)}
+@media(max-width:860px){.app{width:100%;margin:0;border-radius:0;min-height:100vh;grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;padding:10px}nav{position:static;max-height:none}#menu,#screens{display:flex;overflow-x:auto;gap:4px}#menu button,#screens button{width:auto;flex:none}#screens svg{display:none}nav{padding-bottom:0}nav h2,nav label{margin-top:10px}.c,.c.s{grid-column:1/-1}dl div{grid-template-columns:minmax(0,1fr);gap:0}main{border-radius:16px;padding-top:24px}}
+@media(max-width:860px){.cards .c.s{grid-column:span 4;padding:14px}.c.s .big{font-size:32px}.c.s h2{font-size:14px}}
 </style></head><body>
-<header><div class="w"><h1 id="title">앤에버 디자인 버전</h1><p id="st"></p></div></header>
-<div class="w g"><aside><h2>버전</h2><div id="vs"></div></aside>
-<main><div class="tabs"><button id="now" aria-pressed="true">이 버전 보기</button><button id="cmp" aria-pressed="false">이전 버전과 비교</button></div>
-<p class="sum" id="sum"></p><div id="out"><p class="e">불러오는 중이에요.</p></div></main></div>
+<svg id="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#3f97e6"/><stop offset="1" stop-color="#cfeaf8"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1600v620H0z"/><g fill="#fff" opacity=".9"><path d="M20 250q10-50 60-45 20-55 80-40 60-10 65 45 50 0 50 40z"/><path d="M1330 180q10-50 60-45 20-55 80-40 60-10 65 45 50 0 50 40z"/></g><path fill="#7fb3a5" d="M0 560 190 430 380 540 620 450 900 550 1190 420 1400 520 1600 440v200H0z"/><path fill="#3d8242" d="M0 590q90-50 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0v60H0z"/><path fill="#57ab52" d="M0 620h1600v380H0z"/><g fill="#66ba5e"><path d="M120 620h180L60 1000H-240zM480 620h180l-60 380H300zM840 620h180l160 380H900zM1200 620h180l400 380h-320z"/></g><g fill="none" stroke="#fff" stroke-width="5"><path d="M0 660h1600"/><ellipse cx="800" cy="860" rx="330" ry="90"/><path d="M20 660V520h130v140M1450 660V520h130v140"/></g></svg>
+<div class="app"><div class="top"><b>&amp;ever</b><i>/</i><span id="work">디자인 버전</span></div>
+<nav aria-label="메뉴"><input id="q" type="search" placeholder="화면이나 할 일 검색" aria-label="검색"><label for="ver">버전</label><select id="ver"></select><h2>보기</h2><div id="menu"></div><h2 id="shead">화면</h2><div id="screens"></div></nav>
+<main id="out" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=async p=>{const r=await fetch('data/'+p,{cache:'no-cache'});if(!r.ok)throw Error(p);return r.json()};
-let W,V=[],file='',cur=0,mode='now';
-const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,li=(k,t)=>`<li><b class="${esc(k)}">${esc(k)}</b><span>${t}</span></li>`;
+const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,ic={home:I('<path d="M4 11l8-7 8 7v9H4zM9 20v-6h6v6"/>'),compare:I('<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>'),todo:I('<path d="M4 6l2 2 3-4M4 16l2 2 3-4M13 6h7M13 17h7"/>'),history:I('<path d="M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4M12 8v5l3 2"/>'),scr:I('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>')};
+const C={개발:'var(--dev)',결정:'#d98a24',디자인:'#1a9c70'};
+let W,V=[],file='',cur=0,view='home',who='',q='';
+const todos=v=>v.items.flatMap(x=>x.todo.map(t=>({...t,id:x.id,title:x.title}))),li=(k,t)=>`<li><b class="k ${esc(k)}">${esc(k)}</b><span>${t}</span></li>`;
 const scr=s=>{const t=esc(`${s.no} ${s.device}`);return file?`<a target="_blank" rel="noopener" href="https://www.figma.com/design/${encodeURIComponent(file)}/?node-id=${encodeURIComponent(s.node.replace(':','-'))}">${t}</a>`:`<span>${t}</span>`};
-// 두 버전의 같은 항목을 비교해 달라진 줄만 돌려준다
-const diff=(a,b)=>{const spec=[],todo=[],was=`<del>`,A=Object.fromEntries((a?.spec||[]).map(s=>[s.label,s.value])),B=Object.fromEntries((b?.spec||[]).map(s=>[s.label,s.value]));
- for(const l of new Set([...Object.keys(A),...Object.keys(B)]))if(A[l]!==B[l])spec.push([l,[l in A&&`${was}${esc(A[l])}</del>`,l in B&&`<ins>${esc(B[l])}</ins>`].filter(Boolean).join(' → ')]);
- for(const s of b?.screens||[]){const o=a?.screens.find(x=>x.node===s.node);if(o&&o.no!==s.no)spec.push(['화면 번호 '+s.device,`<del>${esc(o.no)}</del> → <ins>${esc(s.no)}</ins>`])}
- const at=(a?.todo||[]).map(x=>x.text),bt=(b?.todo||[]).map(x=>x.text);
- for(const x of a?.todo||[])if(!bt.includes(x.text))todo.push(['해결',x.text]);
- for(const x of b?.todo||[])if(a&&!at.includes(x.text))todo.push(['추가',`${x.who}: ${x.text}`]);
- return{spec,todo,any:spec.length||todo.length||!a||!b}};
-const dhtml=d=>(d.spec.length?`<dl>${d.spec.map(s=>row(esc(s[0]),s[1])).join('')}</dl>`:'')+(d.todo.length?`<ul class="t">${d.todo.map(t=>li(t[0],esc(t[1]))).join('')}</ul>`:'');
-const hist=id=>V.map((v,i)=>{const b=v.items.find(x=>x.id===id),a=i&&V[i-1].items.find(x=>x.id===id);if(!b)return'';if(!a)return`<li><b>${esc(v.v)}</b> ${esc(v.date)} 처음 등록</li>`;const d=diff(a,b);return d.any?`<li><b>${esc(v.v)}</b> ${esc(v.date)}${dhtml(d)}</li>`:''}).reverse().join('');
-function draw(){
- const v=V[cur],p=V[cur-1];$('sum').textContent=mode==='now'?v.summary:p?`${p.v}에서 ${v.v}로 바뀐 점`:'';
- $('vs').innerHTML=V.map((x,i)=>`<button data-i="${i}" ${i===cur?'aria-current="true"':''}><b>${esc(x.v)}</b><small>${esc(x.date)}</small><span>${esc(x.summary)}</span></button>`).reverse().join('');
- $('now').setAttribute('aria-pressed',mode==='now');$('cmp').setAttribute('aria-pressed',mode==='cmp');
- if(mode==='now')$('out').innerHTML=v.items.map(x=>`<article><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><dl>${x.spec.map(s=>row(esc(s.label),esc(s.value))).join('')}</dl><ul class="t">${x.todo.map(t=>li(t.who,esc(t.text))).join('')}</ul><div class="scr">${x.screens.map(scr).join('')}</div><details><summary>이 화면의 변경 이력</summary><ul>${hist(x.id)}</ul></details></article>`).join('');
- else if(!p)$('out').innerHTML='<p class="e">첫 버전이라 비교할 이전 버전이 없어요.</p>';
- else{const ids=[...new Set([...v.items,...p.items].map(x=>x.id))];
-  $('out').innerHTML=ids.map(id=>{const b=v.items.find(x=>x.id===id),a=p.items.find(x=>x.id===id),d=diff(a,b);return d.any?`<article><h3>${esc((b||a).title)}${!a?' (새 화면)':!b?' (삭제됨)':''}</h3>${dhtml(d)}</article>`:''}).join('')||'<p class="e">달라진 점이 없어요.</p>'}
-}
-const read=()=>{const m=location.hash.slice(1).split('-'),i=V.findIndex(x=>x.v===m[0]);cur=i<0?V.length-1:i;mode=m[1]==='compare'?'cmp':'now';draw()};
-const go=(i,m)=>{location.hash=V[i].v+(m==='cmp'?'-compare':'')};
-$('vs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,mode)};
-$('now').onclick=()=>go(cur,'now');$('cmp').onclick=()=>go(cur,'cmp');addEventListener('hashchange',read);
-(async()=>{try{const x=await get('index.json');W=x.works[0];file=x.figmaFile;$('title').textContent=W.title;$('st').textContent=W.status;V=await Promise.all(W.versions.map(async v=>({...v,...await get(`${W.id}/${v.v}.json`)})));read()}catch{$('out').innerHTML='<p class="e">기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'}})();
+// 두 버전의 같은 화면을 비교해 달라진 줄만 돌려준다
+const diff=(a,b)=>{const spec=[],todo=[],m=x=>Object.fromEntries((x?.spec||[]).map(s=>[s.label,s.value])),A=m(a),B=m(b);
+ for(const l of new Set([...Object.keys(A),...Object.keys(B)]))if(A[l]!==B[l])spec.push([l,[l in A&&`<del>${esc(A[l])}</del>`,l in B&&`<ins>${esc(B[l])}</ins>`].filter(Boolean).join(' → ')]);
+ const num=(b?.screens||[]).flatMap(s=>{const o=a?.screens.find(x=>x.node===s.node);return o&&o.no!==s.no?[`${esc(s.device)} <del>${esc(o.no)}</del> → <ins>${esc(s.no)}</ins>`]:[]});
+ const has=(l,t)=>(l?.todo||[]).some(x=>x.text===t);
+ for(const x of a?.todo||[])if(!has(b,x.text))todo.push(['해결',x.text]);
+ for(const x of b?.todo||[])if(a&&!has(a,x.text))todo.push(['추가',`${x.who}: ${x.text}`]);
+ return{spec,num,todo,main:spec.length+todo.length,any:spec.length||num.length||todo.length||!a||!b}};
+const dh=d=>{const r=[...d.spec.map(s=>[esc(s[0]),s[1]]),...(d.num.length?[['화면 번호',d.num.join('<br>')]]:[])];return(r.length?`<dl>${r.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl>`:'')+(d.todo.length?`<ul class="t">${d.todo.map(t=>li(t[0],esc(t[1]))).join('')}</ul>`:'')};
+const find=(v,id)=>v?.items.find(x=>x.id===id),pairs=i=>[...new Set([...V[i].items,...(V[i-1]?.items||[])].map(x=>x.id))].map(id=>{const a=find(V[i-1],id),b=find(V[i],id);return{id,a,b,d:diff(a,b)}});
+const head=(t,l)=>`<h1>${t}</h1><p class="lead">${l}</p>`,none=t=>`<p class="e">${t}</p>`;
+const P={
+ home(v){const T=todos(v),pr=cur?pairs(cur):[],done=pr.flatMap(p=>p.d.todo).filter(t=>t[0]==='해결').length,mx=Math.max(...V.map(x=>todos(x).length)),ch=pr.filter(p=>p.d.main);
+  return head(esc(W.title),`${esc(v.v)} · ${esc(v.date)} · ${esc(v.summary)}`)+`<div class="cards"><section class="c s"><h2>화면</h2><p class="big">${v.items.length}</p></section><section class="c s"><h2>남은 할 일</h2><p class="big">${T.length}</p></section><section class="c s"><h2>이번에 해결</h2><p class="big">${done}</p></section>
+  <section class="c"><h2>누가 할 일인가요</h2><div class="bars">${Object.keys(C).map(k=>{const n=T.filter(t=>t.who===k).length;return`<div><span>${k}</span><u><i style="width:${T.length?n/T.length*100:0}%;background:${C[k]}"></i></u><b>${n}</b></div>`}).join('')}</div></section>
+  <section class="c"><h2>버전별 남은 할 일</h2><div class="bars">${V.map((x,i)=>{const n=todos(x).length;return`<div><span>${esc(x.v)}</span><u><i style="width:${mx?n/mx*100:0}%;background:${i===cur?'var(--p)':'#b6b8ee'}"></i></u><b>${n}</b></div>`}).join('')}</div></section>
+  <section class="c a"><h2>${esc(v.v)}에서 달라진 화면</h2>${ch.length?`<ul class="ls">${ch.map(p=>`<li><button data-go="${p.b?p.id:'compare'}"><b>${esc((p.b||p.a).title)}</b></button>${dh({...p.d,num:[]})}</li>`).join('')}</ul>`:none('첫 기록이라 비교할 버전이 없어요.')}</section></div>`},
+ compare(v){const p=V[cur-1];if(!p)return head('버전 비교',esc(v.v))+none('첫 버전이라 비교할 이전 버전이 없어요.');const r=pairs(cur).filter(x=>x.d.any).sort((x,y)=>!!y.d.main-!!x.d.main);
+  return head('버전 비교',`${esc(p.v)}에서 ${esc(v.v)}로 바뀐 점`)+`<div class="cards">${r.map(x=>`<section class="c a"><h2>${esc((x.b||x.a).title)}${!x.a?' (새 화면)':!x.b?' (삭제됨)':''}</h2>${dh(x.d)}</section>`).join('')||none('달라진 점이 없어요.')}</div>`},
+ todo(v){const T=todos(v),L=T.filter(t=>!who||t.who===who),by=v.items.map(x=>[x,L.filter(t=>t.id===x.id)]).filter(x=>x[1].length);
+  return head('할 일',`${esc(v.v)} 기준으로 남은 일이에요.`)+`<div class="f">${['',...Object.keys(C)].map(k=>`<button data-who="${k}" aria-pressed="${k===who}">${k||'전체'} ${T.filter(t=>!k||t.who===k).length}</button>`).join('')}</div><div class="cards">${by.map(([x,l])=>`<section class="c"><h2>${esc(x.title)}</h2><ul class="t">${l.map(t=>li(t.who,esc(t.text))).join('')}</ul></section>`).join('')||none('남은 일이 없어요.')}</div>`},
+ history(){return head('버전 기록','최신 버전부터 보여줘요.')+`<section class="cards"><div class="c a"><ul class="ls" style="margin:0">${V.map((x,i)=>`<li><button data-v="${i}"><b>${esc(x.v)}</b> <span class="mut">${esc(x.date)}</span><br>${esc(x.summary)}</button></li>`).reverse().join('')}</ul></div></section>`},
+ screen(v,x){const h=V.map((o,i)=>{const b=find(o,x.id),a=find(V[i-1],x.id);if(!b)return'';const d=diff(a,b);return!a?`<li><b>${esc(o.v)}</b> <span class="mut">${esc(o.date)}</span> 처음 등록</li>`:d.any?`<li><b>${esc(o.v)}</b> <span class="mut">${esc(o.date)}</span>${dh(d)}</li>`:''}).reverse().join('');
+  return head(esc(x.title),esc(x.desc))+`<div class="cards"><section class="c a"><h2>${esc(v.v)} 내용</h2><dl>${x.spec.map(s=>`<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl></section><section class="c"><h2>남은 할 일</h2>${x.todo.length?`<ul class="t">${x.todo.map(t=>li(t.who,esc(t.text))).join('')}</ul>`:'<p class="mut">없어요.</p>'}</section><section class="c"><h2>Figma 화면</h2><div class="scr">${x.screens.map(scr).join('')}</div></section><section class="c a"><h2>변경 이력</h2><ul class="ls">${h}</ul></section></div>`},
+ search(v){const k=q.toLowerCase(),r=v.items.filter(x=>JSON.stringify([x.title,x.desc,x.spec,x.todo.map(t=>t.text),x.screens.map(s=>s.no)]).toLowerCase().includes(k));return head('검색 결과',`“${esc(q)}” ${r.length}건`)+(r.length?`<div class="cards"><section class="c a"><ul class="ls" style="margin:0">${r.map(x=>`<li><button data-go="${x.id}"><b>${esc(x.title)}</b><br><span class="mut">${esc(x.desc)}</span></button></li>`).join('')}</ul></section></div>`:none('다른 말로 찾아보세요. 화면 번호로도 찾을 수 있어요.'))}
+};
+function draw(){const v=V[cur],x=find(v,view),nb=(k,i,t,n)=>`<button data-go="${esc(k)}" ${!q&&k===view?'aria-current="page"':''}>${i}<span>${esc(t)}</span>${n===undefined?'':`<em>${n}</em>`}</button>`;
+ $('ver').value=cur;$('menu').innerHTML=nb('home',ic.home,'개요')+nb('compare',ic.compare,'버전 비교')+nb('todo',ic.todo,'할 일',todos(v).length)+nb('history',ic.history,'버전 기록');
+ $('screens').innerHTML=v.items.map(o=>nb(o.id,ic.scr,o.title)).join('');
+ $('out').innerHTML=q?P.search(v):x?P.screen(v,x):(P[view]&&!['screen','search'].includes(view)?P[view]:P.home)(v)}
+const read=()=>{const[a,...b]=location.hash.slice(1).split('-'),i=V.findIndex(x=>x.v===a);cur=i<0?V.length-1:i;view=b.join('-')||'home';draw()};
+const go=(i,w)=>{q=$('q').value='';const h='#'+V[i].v+'-'+w;if(location.hash===h)draw();else location.hash=h;scrollTo(0,0)};
+document.onclick=e=>{const b=e.target.closest('button');if(!b||!V.length)return;const d=b.dataset;if(d.go)go(cur,d.go);else if(d.v)go(+d.v,'compare');else if(d.who!==undefined){who=d.who;draw()}};
+$('ver').onchange=e=>go(+e.target.value,view);$('q').oninput=e=>{q=e.target.value.trim();if(V.length)draw()};addEventListener('hashchange',read);
+(async()=>{try{const x=await get('index.json');W=x.works[0];file=x.figmaFile;$('work').textContent=W.title;V=await Promise.all(W.versions.map(async v=>({...v,...await get(`${W.id}/${v.v}.json`)})));$('ver').innerHTML=V.map((v,i)=>`<option value="${i}">${esc(v.v)}${i===V.length-1?' (최신)':''}</option>`).reverse().join('');read()}catch{$('out').innerHTML=none('기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.')}})();
 }
 </script></body></html>
