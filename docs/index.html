@@ -19,7 +19,7 @@ aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 @keyframes pop{40%{transform:scale(.86)}75%{transform:scale(1.08)}}
 :focus-visible{outline:3px solid #5355e8;outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}a{color:#5355e8}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;min-height:40px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;min-height:36px}
 h1{font-size:17px;line-height:1.4}
 section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid #e3e5ea}
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
@@ -28,7 +28,7 @@ del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
 @media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.dd ul,.mo>div{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 nav{display:flex;gap:2px;padding:3px;border-radius:20px;background:var(--soft)}nav button{min-height:34px;padding:0 14px;border:0;border-radius:17px;background:none;font:inherit;font-size:14px;font-weight:600;color:#5d616b;cursor:pointer}nav [aria-pressed=true]{background:#fff;color:#17181c;box-shadow:0 1px 4px #17181c1f}
-#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.dd{position:relative;max-width:100%}
+#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.dd{position:relative;max-width:100%}
 .dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:var(--soft);font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#17181c12}
 .dd>button svg{width:16px;height:16px;flex:none;transition:transform .2s}.dd>[aria-expanded=true] svg{transform:rotate(180deg)}
 .dd ul,.mo>div{position:absolute;z-index:5;top:52px;left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 32px);max-height:320px;overflow-y:auto;margin:0;padding:8px;list-style:none;border-radius:22px;border:1px solid #ffffffb0;background:#fafafc99;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 12px 36px #17181c26,0 0 0 1px #17181c0d;transform-origin:20px 0;animation:open .18s cubic-bezier(.2,.8,.2,1)}
@@ -63,7 +63,7 @@ article{max-width:760px;padding:16px 0 18px;border-bottom:1px solid #e3e5ea}arti
 @media(min-width:1000px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#v{order:2}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button><button class="tab" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>새 업무</span></button><div id="side"></div></aside><div class="body">
-<header><h1 id="h1">디자인 변경점</h1><a class="back" id="bk" href="#" hidden>← 업무 목록</a><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
+<header><h1 id="h1">디자인 변경점</h1><a class="back" id="bk" href="#" hidden>← 업무 목록</a><nav id="nv" aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
 <div id="p" hidden><div id="hd"></div><div class="dd" id="s"></div><div class="dd" id="v"></div></div>
 <main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <dialog id="dw" aria-labelledby="dwt"><form method="dialog" id="fw"><h2 id="dwt">새 업무</h2><label for="wn">업무 이름</label><input id="wn" maxlength="60" autocomplete="off" required><label for="wl">Figma 링크</label><input id="wl" type="url" autocomplete="off" placeholder="나중에 넣어도 돼요"><p>공개 사이트라 이름과 링크를 누구나 볼 수 있어요.</p><p class="er" id="we" role="alert"></p><div class="act"><button type="button" class="b" data-x>취소</button><button class="b k" id="ws">만들기</button></div></form></dialog>
@@ -146,7 +146,7 @@ const mi=(a,t,d)=>`<button type="button" role="menuitem" tabindex="-1" data-a="$
 // 주소: 비어 있으면 업무 목록, #time 은 시간순, #업무id/버전 은 업무 하나
 function draw(){
  const k=location.hash.slice(1),tm=k==='time',[id,ver]=k.split('/'),w=W.find(x=>x.id===id);
- side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=$('bk').hidden=!w;$('h1').hidden=!!w;
+ side(w);$('bt').setAttribute('aria-pressed',tm);$('bw').setAttribute('aria-pressed',!tm);$('p').hidden=$('bk').hidden=!w;$('h1').hidden=$('nv').hidden=!!w;
  if(!w){$('o').innerHTML=tm?time():list();return}
  const op=isOpen(w),V=w.versions;let i=V.findIndex(x=>x.v===ver);if(i<0)i=V.length-1;cw=w;
  $('hd').innerHTML=`<div class="tt"><h2>${esc(w.title)}</h2>${key()?'':st(w)}${(w.sessions||[]).map(x=>`<p class="ses">${ses(x)}</p>`).reverse().join('')}${w.job?w.job.state==='failed'?`<p class="bad" role="alert">${esc(w.job.msg||'처리하지 못했어요.')}</p>`:`<p class="pr" role="status">${w.job.type==='start'?'Figma를 저장하고 있어요. 끝날 때까지 고치지 말고 기다려 주세요.':w.job.type==='tidy'?'Claude가 정리하고 있어요. 이 화면을 닫아도 괜찮아요.':'바뀐 점을 찾고 있어요. 이 화면을 닫아도 괜찮아요.'}</p>`:AUTO&&op&&!w.draft?'<p class="ok">저장이 끝났어요. 이제 작업하셔도 돼요.</p>':''}</div><div class="act">${busy(w)?'<button class="b" data-a="cancel">취소</button>':w.job?`<button class="b k" data-a="${w.job.type}">다시 시도</button><button class="b" data-a="cancel">취소</button>`:w.draft?'':`<button class="b k" data-a="${op?'end':'start'}">${op?'작업 종료':(w.sessions||[]).length?'다시 시작':'작업 시작'}</button>`}${figma(w.link)?`<a class="b" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(w.link)}">Figma 열기</a>`:''}<div class="dd mo"><button type="button" data-more aria-haspopup="menu" aria-expanded="false" aria-label="더보기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><div role="menu" aria-label="더보기" hidden>${mi('edit','수정','M4 20h4L19 9l-4-4L4 16zM13 7l4 4')}${busy(w)?'':mi('del','삭제','M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 11v5M13.8 11v5')}</div></div></div>`;
