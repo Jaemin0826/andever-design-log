@@ -6,7 +6,7 @@
 :root{--soft:#17181c0a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:#fff;color:#17181c;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}.body{width:100%;max-width:1240px;margin:0 auto;padding:20px clamp(16px,4vw,56px) 64px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}.body{width:100%;max-width:1240px;margin:0 auto;padding:20px clamp(16px,4vw,56px) 64px}
 aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 .tab{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:20px;width:100%;height:48px;padding:0 18px;border:0;border-radius:24px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab:hover,.tab[aria-current]{background:var(--soft)}.tab[aria-current]{font-weight:650}.tab svg{width:24px;height:24px;flex:none}
@@ -65,7 +65,7 @@ article{max-width:760px;padding:16px 0 18px;border-bottom:1px solid #e3e5ea}arti
 .ve{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#5d616b;cursor:pointer}.ve:hover{background:var(--soft);color:#17181c}.ve svg{width:18px;height:18px}.vo{padding:0 0 28px}.vo .sg{margin-top:10px}.vo .kd:first-child{padding-top:14px}
 @media(max-width:800px){.vb{flex-wrap:wrap;gap:2px 10px}.vb b{max-width:75%}.vb svg{order:1;margin-left:auto}.vs{order:2;flex:1 0 100%}.vd{order:3;flex:1 0 100%}}
 /* 넓은 화면: 제목 오른쪽 끝에 버튼을 모은다. 순서는 주요 버튼, Figma, 상태, 더보기 */
-@media(min-width:1000px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
+@media(min-width:1060px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#s{order:1}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button><button class="tab" id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>새 업무</span></button><div id="side"></div></aside><div class="body">
 <header id="h1"><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">업무별</button><button id="bt">시간순</button></nav></header>
