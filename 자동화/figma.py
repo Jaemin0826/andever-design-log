@@ -273,10 +273,13 @@ def edits(A, B, comp=False):
             s = V.screen(k); s = s if new else pair.get(s, s); n = V.name(k)
             put(s, '추가' if new else '삭제', None if new else n, n if new else None)
     return a, b, per, fresh, gone
+def tidy(v): return re.sub(r'(?<![\d.])(\d+)\.0(?=px|\s|$)', r'\1', v) if isinstance(v, str) else v
 def draft(old, new):
     items, used = [], 0
     def add(title, screens, lines):
         nonlocal used
+        # 이름 없는 묶음의 추가·삭제는 알아볼 수 없어서 뺀다
+        lines = [(tidy(l), tidy(f), tidy(t)) for l, f, t in lines if not (l in ('추가', '삭제') and (f or t) == '영역')]
         spec = [{'label': l, **({} if f is None else {'from': f}), **({} if t is None else {'value': t})} for l, f, t in lines]
         spec = [x for i, x in enumerate(spec) if x not in spec[:i]]
         if not spec: return
