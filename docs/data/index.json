@@ -69,7 +69,13 @@
    "status": "대기중",
    "created": "2027-01-01 01:05",
    "sessions": [],
-   "versions": []
+   "versions": [],
+   "job": {
+    "type": "start",
+    "at": "2027-01-01 01:05",
+    "id": "mybr9907",
+    "state": "queued"
+   }
   }
  ]
 }
