@@ -19,20 +19,26 @@ aside{padding:28px 12px;position:sticky;top:0;align-self:start}
 :focus-visible{outline:3px solid #5355e8;outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}a{color:#5355e8}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #17181c}
-h1{font-size:24px;line-height:1.3}select{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 12px;border:1px solid #b9bcc6;border-radius:8px;background:#fff}
+h1{font-size:24px;line-height:1.3}
 section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid #e3e5ea}
 h2{font-size:17px;line-height:1.5}.n,dt,.e{color:#5d616b}.n{font-size:14px}
 dl{display:grid;gap:8px}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}
 del{color:#5d616b}ins{text-decoration:none;font-weight:650}.e{padding-top:22px}
-@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.tab{transition:none}.tab:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tab.go::before,.tab.go svg{animation:none}.dd ul{animation:none}.tab{transition:none}.tab:hover{transform:none}}
 @media(max-width:700px){.app{grid-template-columns:minmax(0,1fr);align-content:start}aside{position:static;padding:10px 12px 0}.tab{width:auto;gap:12px}.body{padding-top:16px}section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 nav{display:flex;gap:8px;flex-wrap:wrap}nav button{font:inherit;font-weight:600;color:inherit;height:44px;padding:0 16px;border:1px solid #b9bcc6;border-radius:22px;background:#fff;cursor:pointer}nav [aria-pressed=true]{background:#17181c;color:#fff;border-color:#17181c}
-#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}#p select{max-width:100%}[hidden]{display:none!important}
+#p{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}.dd{position:relative;max-width:100%}
+.dd>button{display:flex;align-items:center;gap:10px;max-width:100%;height:44px;padding:0 16px 0 18px;border:0;border-radius:22px;background:#f1f1f3;font:inherit;font-weight:600;color:inherit;cursor:pointer;transition:background-color .15s}.dd>button:hover,.dd>[aria-expanded=true]{background:#e7e7ec}
+.dd>button svg{width:16px;height:16px;flex:none;transition:transform .2s}.dd>[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd ul{position:absolute;z-index:5;top:52px;left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 32px);max-height:320px;overflow-y:auto;margin:0;padding:8px;list-style:none;border-radius:22px;border:1px solid #ffffffb0;background:#fafafc99;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 12px 36px #17181c26,0 0 0 1px #17181c0d;transform-origin:20px 0;animation:open .18s cubic-bezier(.2,.8,.2,1)}
+.dd li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 14px;border-radius:15px;cursor:pointer}.dd li{outline:none}.dd li:hover{background:#5355e81a}.dd li:focus-visible{box-shadow:inset 0 0 0 2px #5355e8}.dd li[aria-selected=true]{font-weight:650}.dd li svg{width:18px;height:18px;flex:none;color:#5355e8}
+@keyframes open{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dd ul{background:#fafafc}}@media(prefers-reduced-transparency:reduce){.dd ul{background:#fafafc}}[hidden]{display:none!important}
 .day{font-size:20px;margin-top:36px}.ver{padding:14px 0 12px;border-bottom:1px solid #17181c}.ver a{font-weight:650}
 </style></head><body>
 <div class="app"><aside aria-label="탭"><button class="tab" id="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>홈</span></button></aside><div class="body">
 <header><h1>디자인 변경점</h1><nav aria-label="보기"><button id="bw">작업별</button><button id="bt">시간순</button></nav></header>
-<div id="p" hidden><select id="w" aria-label="작업"></select><select id="v" aria-label="버전"></select></div>
+<div id="p" hidden><div class="dd" id="w"></div><div class="dd" id="v"></div></div>
 <main id="o" aria-live="polite"><p class="e">불러오는 중이에요.</p></main></div></div>
 <script>
 {
@@ -65,13 +71,27 @@ function draw(){
    return d+`<p class="ver">${v.time?esc(v.time)+' ':''}<a href="#${esc(w.id)}/${esc(v.v)}">${esc(w.title)} ${esc(v.v)}</a></p>`+(i?changes(w.versions,i):`<p class="e">첫 기록, 화면 ${v.items.length}개</p>`)}).join('');
   return}
  const[id,ver]=k.split('/'),wi=Math.max(0,W.findIndex(w=>w.id===id)),V=W[wi].versions;let i=V.findIndex(x=>x.v===ver);if(i<0)i=V.length-1;
- $('w').value=wi;$('v').innerHTML=V.map((v,n)=>`<option value="${n}">${esc(v.v)} · ${esc(v.date)}</option>`).reverse().join('');$('v').value=i;
+ cw=wi;dw(W.map((w,n)=>[n,w.title]),wi);dv(V.map((v,n)=>[n,`${v.v} · ${v.date}`]).reverse(),i);
  $('o').innerHTML=changes(V,i);
 }
 const to=(w,i)=>{location.hash=W[w].id+'/'+W[w].versions[i].v};
-$('w').onchange=e=>to(+e.target.value,W[+e.target.value].versions.length-1);$('v').onchange=e=>to(+$('w').value,+e.target.value);
+// 드롭다운: 목록 [값, 글자]와 선택값을 넘기면 그린다. 방향키, Enter, Esc로도 쓸 수 있다
+function dd(id,label,pick){
+ const el=$(id),ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+ const close=f=>{const b=el.querySelector('button');if(!b)return;b.setAttribute('aria-expanded','false');el.querySelector('ul').hidden=true;if(f)b.focus()};
+ const open=()=>{el.querySelector('button').setAttribute('aria-expanded','true');el.querySelector('ul').hidden=false;el.querySelector('[aria-selected=true]')?.focus({preventScroll:true})};
+ el.onclick=e=>{const o=e.target.closest('li');if(o){close(true);pick(+o.dataset.i)}else if(e.target.closest('button'))el.querySelector('ul').hidden?open():close()};
+ el.onkeydown=e=>{const hid=el.querySelector('ul').hidden,k=e.key;
+  if(hid){if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();open()}return}
+  if(k==='Escape'){e.preventDefault();close(true)}else if(k==='Enter'||k===' '){const o=e.target.closest('li');if(o){e.preventDefault();o.click()}}
+  else if(['ArrowDown','ArrowUp','Home','End'].includes(k)){e.preventDefault();const L=[...el.querySelectorAll('li')],n=L.indexOf(document.activeElement);L[k==='Home'?0:k==='End'?L.length-1:Math.max(0,Math.min(L.length-1,n+(k==='ArrowDown'?1:-1)))].focus()}};
+ el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))close()});
+ document.addEventListener('pointerdown',e=>{if(!el.contains(e.target))close()});
+ return(list,v)=>{const had=el.contains(document.activeElement);el.innerHTML=`<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${esc(list.find(x=>x[0]===v)?.[1])}"><span>${esc(list.find(x=>x[0]===v)?.[1])}</span>${ico('M6 9l6 6 6-6')}</button><ul role="listbox" aria-label="${label}" hidden>${list.map(x=>`<li role="option" tabindex="-1" data-i="${x[0]}" aria-selected="${x[0]===v}"><span>${esc(x[1])}</span>${x[0]===v?ico('M5 12.5l4.5 4.5L19 7.5'):''}</li>`).join('')}</ul>`;if(had)el.querySelector('button').focus()};
+}
+let cw=0;const dw=dd('w','작업',n=>to(n,W[n].versions.length-1)),dv=dd('v','버전',n=>to(cw,n));
 $('home').onclick=e=>{const t=$('home'),b=t.getBoundingClientRect(),k=b.width/t.offsetWidth;t.style.setProperty('--x',e.detail?(e.clientX-b.left)/k+'px':'50%');t.style.setProperty('--y',e.detail?(e.clientY-b.top)/k+'px':'50%');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(W.length)to(0,W[0].versions.length-1)};
 $('bt').onclick=()=>{if(W.length)location.hash='time'};$('bw').onclick=()=>{if(W.length)to(0,W[0].versions.length-1)};addEventListener('hashchange',draw);
-(async()=>{try{const x=await get('index.json');file=x.figmaFile;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>({...v,...await get(`${w.id}/${v.v}.json`)})))})));$('w').innerHTML=W.map((w,i)=>`<option value="${i}">${esc(w.title)}</option>`).join('');draw()}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
+(async()=>{try{const x=await get('index.json');file=x.figmaFile;W=await Promise.all(x.works.map(async w=>({...w,versions:await Promise.all(w.versions.map(async v=>({...v,...await get(`${w.id}/${v.v}.json`)})))})));draw()}catch{$('o').innerHTML='<p class="e">기록을 불러오지 못했어요. 새로고침해 주세요.</p>'}})();
 }
 </script></body></html>
