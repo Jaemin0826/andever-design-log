@@ -94,7 +94,10 @@ def main():
         m = re.match(r'https://(?:www\.)?figma\.com/design/(\w+)(?:/branch/(\w+))?', w.get('link', '')); n = re.search(r'node-id=(\d+)[-:](\d+)', w.get('link', ''))
         print(json.dumps({'종류': w['job']['type'], 'fileKey': (m[2] or m[1]) if m else None, 'NODE': f'{n[1]}:{n[2]}' if n else None, '시작 기준 있음': os.path.exists(base(i))}, ensure_ascii=False))
     elif c == 'start':
-        def fn(w): w.setdefault('sessions', []).append({'start': now()}); w['status'] = '진행 중'; w.pop('job'); w.pop('draft', None)
+        def fn(w):
+            w.setdefault('sessions', []).append({'start': now()})
+            if w.get('status') != '디자인중': w['status'] = '디자인중'; w.setdefault('log', []).append({'at': now(), 'status': '디자인중'})
+            w.pop('job'); w.pop('draft', None)
         update(i, j, '작업 시작', fn, [(base(i), crypt(json.dumps(read(rest), ensure_ascii=False).encode(), False))])
     elif c == 'diff':
         if not os.path.exists(base(i)): sys.exit('시작 기준이 없습니다.')
