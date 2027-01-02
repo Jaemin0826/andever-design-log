@@ -51,7 +51,13 @@
     {
      "start": "2027-01-02 17:30"
     }
-   ]
+   ],
+   "job": {
+    "type": "end",
+    "at": "2027-01-02 22:22",
+    "id": "myegb1ow",
+    "state": "queued"
+   }
   },
   {
    "id": "wmybr92js",
