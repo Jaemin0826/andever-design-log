@@ -54,36 +54,525 @@
     }
    ],
    "draft": {
-    "at": "myegb1ow",
+    "at": "t6b38faf9",
     "auto": true,
-    "summary": "LO200 - 로그인/회원가입 26.12.21, LAND-AUTH-01, LAND-AUTH-02 외 18건",
-    "note": "바뀐 곳이 많아 80줄까지만 보여요. 나머지 83줄은 빠졌어요. 시안 위 제목·설명 같은 작은 요소 116개의 추가와 삭제는 적지 않았어요.",
+    "summary": "LAND-AUTH-01, LAND-AUTH-02, LAND-AUTH-05 로그인·가입 직후 외 22건",
+    "note": "시안 위 제목·설명 같은 작은 요소 134개의 변경은 적지 않았어요.",
+    "frames": [
+     {
+      "no": "LAND-AUTH-01",
+      "device": "PC",
+      "node": "28306:214636",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-02",
+      "device": "모바일",
+      "node": "28306:214663",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-05 로그인·가입 직후",
+      "device": "PC",
+      "node": "28306:214818",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-10-a",
+      "device": "모바일",
+      "node": "28323:10714",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-10-b",
+      "device": "모바일",
+      "node": "28323:10725",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-09-f",
+      "device": "PC",
+      "node": "28323:10836",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-09-a",
+      "device": "PC",
+      "node": "28323:10847",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-09-b",
+      "device": "PC",
+      "node": "28323:10858",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-10-f",
+      "device": "모바일",
+      "node": "28323:10913",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-11",
+      "device": "PC",
+      "node": "28323:10932",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-12",
+      "device": "모바일",
+      "node": "28323:10960",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-03",
+      "device": "PC",
+      "node": "28306:214696",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-04",
+      "device": "모바일",
+      "node": "28306:214682",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-03-a",
+      "device": "PC",
+      "node": "28306:214729",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-04-a",
+      "device": "모바일",
+      "node": "28306:214715",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-06 모바일 홈",
+      "device": "모바일",
+      "node": "28333:78406",
+      "change": "변경"
+     },
+     {
+      "no": "Frame 2147228122/Menu/More_Vertical",
+      "device": "모바일",
+      "node": "28306:214884",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-HOME-01 내 기록",
+      "device": "PC",
+      "node": "28333:73897",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-01-04 탈퇴 계정",
+      "device": "PC",
+      "node": "28333:75130",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-HOME-02 모바일 홈",
+      "device": "모바일",
+      "node": "28345:9448",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-02-04 탈퇴 계정",
+      "device": "모바일",
+      "node": "28333:77060",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-GUEST-01",
+      "device": "PC",
+      "node": "28306:214947",
+      "change": "변경"
+     },
+     {
+      "no": "LO100 - 로그인X(랜딩) 0907",
+      "device": "PC",
+      "node": "28306:215029",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-GUEST-02",
+      "device": "모바일",
+      "node": "28306:215039",
+      "change": "변경"
+     },
+     {
+      "no": "LAND-AUTH-03-b",
+      "device": "PC",
+      "node": "28512:4401",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-04-b",
+      "device": "모바일",
+      "node": "28512:4418",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-03-c",
+      "device": "PC",
+      "node": "28512:4442",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-04-c",
+      "device": "모바일",
+      "node": "28512:4459",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-g",
+      "device": "PC",
+      "node": "28512:5676",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-g",
+      "device": "모바일",
+      "node": "28512:5744",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-h",
+      "device": "PC",
+      "node": "28512:5803",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-h",
+      "device": "모바일",
+      "node": "28512:5877",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-i",
+      "device": "PC",
+      "node": "28512:5940",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-i",
+      "device": "모바일",
+      "node": "28512:6012",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-j",
+      "device": "PC",
+      "node": "28512:6075",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-j",
+      "device": "모바일",
+      "node": "28512:6184",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-k",
+      "device": "PC",
+      "node": "28512:6282",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-k",
+      "device": "모바일",
+      "node": "28512:6391",
+      "change": "추가"
+     },
+     {
+      "no": "Dim",
+      "device": "모바일",
+      "node": "28543:71061",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-01-01 소셜 로그인 처리 중",
+      "device": "PC",
+      "node": "28512:5310",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-02-01 소셜 로그인 처리 중",
+      "device": "모바일",
+      "node": "28512:5337",
+      "change": "추가"
+     },
+     {
+      "no": "동작 안내 · 세션 만료",
+      "device": "PC",
+      "node": "28515:5904",
+      "change": "추가"
+     },
+     {
+      "no": "LO200 - 로그인/회원가입 26.12.21",
+      "device": "PC",
+      "node": "28517:63106",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-01",
+      "device": "PC",
+      "node": "28517:63116",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-02",
+      "device": "모바일",
+      "node": "28517:63143",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-05",
+      "device": "PC",
+      "node": "28517:63162",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-07",
+      "device": "PC",
+      "node": "28517:63356",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-07-a",
+      "device": "PC",
+      "node": "28517:63374",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-07-b",
+      "device": "PC",
+      "node": "28517:63392",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-08",
+      "device": "모바일",
+      "node": "28517:63410",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-08-a",
+      "device": "모바일",
+      "node": "28517:63428",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-08-b",
+      "device": "모바일",
+      "node": "28517:63446",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-a",
+      "device": "모바일",
+      "node": "28517:63476",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-b",
+      "device": "모바일",
+      "node": "28517:63489",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09",
+      "device": "PC",
+      "node": "28517:63558",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-c",
+      "device": "PC",
+      "node": "28517:63571",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-d",
+      "device": "PC",
+      "node": "28517:63584",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-e",
+      "device": "PC",
+      "node": "28517:63597",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-f",
+      "device": "PC",
+      "node": "28517:63610",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-a",
+      "device": "PC",
+      "node": "28517:63623",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-09-b",
+      "device": "PC",
+      "node": "28517:63636",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10",
+      "device": "모바일",
+      "node": "28517:63649",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-c",
+      "device": "모바일",
+      "node": "28517:63662",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-d",
+      "device": "모바일",
+      "node": "28517:63675",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-e",
+      "device": "모바일",
+      "node": "28517:63688",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-10-f",
+      "device": "모바일",
+      "node": "28517:63701",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-11",
+      "device": "PC",
+      "node": "28517:63722",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-12",
+      "device": "모바일",
+      "node": "28517:63752",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-03",
+      "device": "PC",
+      "node": "28517:63790",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-04",
+      "device": "모바일",
+      "node": "28517:63805",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-03-a",
+      "device": "PC",
+      "node": "28517:63827",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-04-a",
+      "device": "모바일",
+      "node": "28517:63842",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-HOME-02 모바일 홈",
+      "device": "모바일",
+      "node": "28517:63857",
+      "change": "추가"
+     },
+     {
+      "no": "LO300 - 로그인O 0907",
+      "device": "PC",
+      "node": "28517:63905",
+      "change": "추가"
+     },
+     {
+      "no": "Frame 2147228122/Menu/More_Vertical",
+      "device": "모바일",
+      "node": "28517:63920",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-05",
+      "device": "PC",
+      "node": "28517:63921",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-AUTH-05",
+      "device": "PC",
+      "node": "28517:64090",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-HOME-02 모바일 홈",
+      "device": "모바일",
+      "node": "28517:64275",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-HOME-02 모바일 홈",
+      "device": "모바일",
+      "node": "28517:64318",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-GUEST-01",
+      "device": "PC",
+      "node": "28517:64378",
+      "change": "추가"
+     },
+     {
+      "no": "LO100 - 로그인X(랜딩) 0907",
+      "device": "PC",
+      "node": "28517:64458",
+      "change": "추가"
+     },
+     {
+      "no": "LO100 - 로그인X(랜딩) 0907",
+      "device": "PC",
+      "node": "28517:64460",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-GUEST-02",
+      "device": "모바일",
+      "node": "28517:64470",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-GUEST-01-a",
+      "device": "PC",
+      "node": "28517:64539",
+      "change": "추가"
+     },
+     {
+      "no": "LAND-GUEST-02-a",
+      "device": "모바일",
+      "node": "28517:64683",
+      "change": "추가"
+     }
+    ],
     "items": [
      {
       "id": "i1",
-      "title": "LO200 - 로그인/회원가입 26.12.21",
-      "screens": [
-       {
-        "no": "LO200 - 로그인/회원가입 26.12.21",
-        "device": "PC",
-        "node": "28306:214628"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "로그인",
-        "value": "로그인 · 웹"
-       },
-       {
-        "label": "“로그인” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i2",
       "title": "LAND-AUTH-01",
       "screens": [
        {
@@ -156,7 +645,7 @@
       ]
      },
      {
-      "id": "i3",
+      "id": "i2",
       "title": "LAND-AUTH-02",
       "screens": [
        {
@@ -193,30 +682,7 @@
       ]
      },
      {
-      "id": "i4",
-      "title": "LO200 - 로그인/회원가입 26.12.21",
-      "screens": [
-       {
-        "no": "LO200 - 로그인/회원가입 26.12.21",
-        "device": "PC",
-        "node": "28306:214740"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "로그인/회원가입 시 - 개인페이지로 랜딩 (모바일은 홈)",
-        "value": "복귀 주소가 없을 때 · PC 내 기록 / 모바일 홈"
-       },
-       {
-        "label": "“로그인/회원가입 시 - 개인페이지로 랜딩 (모…” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i5",
+      "id": "i3",
       "title": "LAND-AUTH-05 로그인·가입 직후",
       "screens": [
        {
@@ -249,7 +715,7 @@
       ]
      },
      {
-      "id": "i6",
+      "id": "i4",
       "title": "LAND-AUTH-05 로그인·가입 직후 외 1곳",
       "screens": [
        {
@@ -272,53 +738,7 @@
       ]
      },
      {
-      "id": "i7",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10517"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 O",
-        "value": "이름·성별 입력 완료"
-       },
-       {
-        "label": "“유효성 O” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i8",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10519"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 검사x - 형식오류",
-        "value": "이름 - 형식 오류"
-       },
-       {
-        "label": "“유효성 검사x - 형식오류” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i9",
+      "id": "i5",
       "title": "LAND-AUTH-10-a 외 1곳",
       "screens": [
        {
@@ -346,7 +766,7 @@
       ]
      },
      {
-      "id": "i10",
+      "id": "i6",
       "title": "LAND-AUTH-10-b 외 1곳",
       "screens": [
        {
@@ -374,145 +794,7 @@
       ]
      },
      {
-      "id": "i11",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10738"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 검사x - 글자 수 및 특수기호",
-        "value": "닉네임 - 글자 수 오류"
-       },
-       {
-        "label": "“유효성 검사x - 글자 수 및 특수기호” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i12",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10740"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 검사x - 공백",
-        "value": "닉네임 - 공백 오류"
-       },
-       {
-        "label": "“유효성 검사x - 공백” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i13",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10742"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 검사x - 사용중인 닉네임",
-        "value": "닉네임 - 이미 사용 중"
-       },
-       {
-        "label": "“유효성 검사x - 사용중인 닉네임” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i14",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10744"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "유효성 검사x - 막아야할일있을때, 사용하는 에러케이스",
-        "value": "닉네임 중복확인 요청 실패"
-       },
-       {
-        "label": "“유효성 검사x - 막아야할일있을때, 사용하는 …” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i15",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10746"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "닉네임 - 유효성 O",
-        "value": "닉네임 - 사용 가능"
-       },
-       {
-        "label": "“닉네임 - 유효성 O” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i16",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10748"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "닉네임 다시 입력시",
-        "value": "닉네임 수정 후 재확인"
-       },
-       {
-        "label": "“닉네임 다시 입력시” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i17",
+      "id": "i7",
       "title": "LAND-AUTH-09-f 외 1곳",
       "screens": [
        {
@@ -535,30 +817,7 @@
       ]
      },
      {
-      "id": "i18",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28323:10924"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "회원가입 완료시",
-        "value": "회원가입 완료"
-       },
-       {
-        "label": "“회원가입 완료시” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i19",
+      "id": "i8",
       "title": "LAND-AUTH-11",
       "screens": [
        {
@@ -576,7 +835,7 @@
       ]
      },
      {
-      "id": "i20",
+      "id": "i9",
       "title": "LAND-AUTH-11 외 1곳",
       "screens": [
        {
@@ -604,30 +863,7 @@
       ]
      },
      {
-      "id": "i21",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28306:214674"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "회원가입 - 약관동의 [동의X]",
-        "value": "회원가입 - 약관 동의 [미동의]"
-       },
-       {
-        "label": "“회원가입 - 약관동의 [동의X]” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i22",
+      "id": "i10",
       "title": "LAND-AUTH-03 외 2곳",
       "screens": [
        {
@@ -665,7 +901,7 @@
       ]
      },
      {
-      "id": "i23",
+      "id": "i11",
       "title": "LAND-AUTH-03 외 1곳",
       "screens": [
        {
@@ -698,7 +934,7 @@
       ]
      },
      {
-      "id": "i24",
+      "id": "i12",
       "title": "LAND-AUTH-03 외 3곳",
       "screens": [
        {
@@ -739,30 +975,7 @@
       ]
      },
      {
-      "id": "i25",
-      "title": "회원가입",
-      "screens": [
-       {
-        "no": "회원가입",
-        "device": "PC",
-        "node": "28306:214707"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "회원가입 - 약관동의 [동의O]",
-        "value": "회원가입 - 약관 동의 [전체 동의]"
-       },
-       {
-        "label": "“회원가입 - 약관동의 [동의O]” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i26",
+      "id": "i13",
       "title": "LAND-AUTH-06 모바일 홈",
       "screens": [
        {
@@ -790,7 +1003,7 @@
       ]
      },
      {
-      "id": "i27",
+      "id": "i14",
       "title": "LAND-AUTH-06 모바일 홈 외 1곳",
       "screens": [
        {
@@ -813,76 +1026,7 @@
       ]
      },
      {
-      "id": "i28",
-      "title": "LO200-04 · 화면명",
-      "screens": [
-       {
-        "no": "LO200-04 · 화면명",
-        "device": "PC",
-        "node": "28306:214844"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "로그인O - 탈퇴 처리된 계정",
-        "value": "탈퇴 계정 · 다른 계정으로 로그인"
-       },
-       {
-        "label": "“로그인O - 탈퇴 처리된 계정” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i29",
-      "title": "LO200-04 · 번호",
-      "screens": [
-       {
-        "no": "LO200-04 · 번호",
-        "device": "PC",
-        "node": "28306:214848"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "LO301",
-        "value": "LO200-04"
-       },
-       {
-        "label": "“LO301” 글꼴",
-        "from": "Pretendard",
-        "value": "Inter"
-       }
-      ]
-     },
-     {
-      "id": "i30",
-      "title": "LO300 - 로그인O 0907",
-      "screens": [
-       {
-        "no": "LO300 - 로그인O 0907",
-        "device": "PC",
-        "node": "28306:214861"
-       }
-      ],
-      "spec": [
-       {
-        "label": "문구",
-        "from": "로그인O - Default",
-        "value": "로그인 후 기본 화면"
-       },
-       {
-        "label": "“로그인O - Default” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       }
-      ]
-     },
-     {
-      "id": "i31",
+      "id": "i15",
       "title": "Frame 2147228122/Menu/More_Vertical",
       "screens": [
        {
@@ -900,7 +1044,7 @@
       ]
      },
      {
-      "id": "i32",
+      "id": "i16",
       "title": "LAND-AUTH-01-04 탈퇴 계정",
       "screens": [
        {
@@ -929,14 +1073,763 @@
         "from": "“OVR” 영역"
        }
       ]
+     },
+     {
+      "id": "i17",
+      "title": "LAND-AUTH-01-04 탈퇴 계정 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-01-04 탈퇴 계정",
+        "device": "PC",
+        "node": "28333:75130"
+       },
+       {
+        "no": "LAND-AUTH-02-04 탈퇴 계정",
+        "device": "모바일",
+        "node": "28333:77060"
+       }
+      ],
+      "spec": [
+       {
+        "label": "NavBar 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "추가",
+        "value": "로그인 처리 중 · 배경"
+       }
+      ]
+     },
+     {
+      "id": "i18",
+      "title": "LAND-AUTH-02-04 탈퇴 계정",
+      "screens": [
+       {
+        "no": "LAND-AUTH-02-04 탈퇴 계정",
+        "device": "모바일",
+        "node": "28333:77060"
+       }
+      ],
+      "spec": [
+       {
+        "label": "LAND-AUTH-02-04 탈퇴 계정 안쪽 여백(위 오 아 왼)",
+        "from": "0 0 116 0",
+        "value": "0 0 0 0"
+       },
+       {
+        "label": "Top 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "Profile 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "Public Videos 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "삭제",
+        "from": "Header"
+       },
+       {
+        "label": "삭제",
+        "from": "“뚜루뚜빠라빠라” 영역"
+       },
+       {
+        "label": "삭제",
+        "from": "“공개 영상”"
+       },
+       {
+        "label": "삭제",
+        "from": "Video List"
+       }
+      ]
+     },
+     {
+      "id": "i19",
+      "title": "LAND-GUEST-01 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-GUEST-01",
+        "device": "PC",
+        "node": "28306:214947"
+       },
+       {
+        "no": "LAND-GUEST-02",
+        "device": "모바일",
+        "node": "28306:215039"
+       }
+      ],
+      "spec": [
+       {
+        "label": "CTA 문구",
+        "from": "컴포넌트 기본 문구",
+        "value": "로그인/회원가입"
+       },
+       {
+        "label": "문구",
+        "from": "공개영상 미리보기",
+        "value": "공개영상 미리 보기"
+       },
+       {
+        "label": "“공개영상 미리보기” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       },
+       {
+        "label": "추가",
+        "value": "웹 기본 배경 / 원본 동영상은 부모 채우기에 보존"
+       },
+       {
+        "label": "추가",
+        "value": "홍보 배너"
+       }
+      ]
+     },
+     {
+      "id": "i20",
+      "title": "LAND-GUEST-01",
+      "screens": [
+       {
+        "no": "LAND-GUEST-01",
+        "device": "PC",
+        "node": "28306:214947"
+       }
+      ],
+      "spec": [
+       {
+        "label": "“공개영상 미리보기” 글자 굵기",
+        "from": "SemiBold",
+        "value": "Bold"
+       },
+       {
+        "label": "Footer “경기도 시흥시 산기대학로 237 P동 306-…” 높이",
+        "from": "658.1px",
+        "value": "710px"
+       },
+       {
+        "label": "Footer 문구",
+        "from": "컴포넌트 기본 문구",
+        "value": "경기도 시흥시 산기대학로 237 P동 306-8 대표이사 김강민"
+       }
+      ]
+     },
+     {
+      "id": "i21",
+      "title": "LO100 - 로그인X(랜딩) 0907",
+      "screens": [
+       {
+        "no": "LO100 - 로그인X(랜딩) 0907",
+        "device": "PC",
+        "node": "28306:215029"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "LO100 - 로그인 세션 만료",
+        "value": "LO100-01 - 세션 만료"
+       },
+       {
+        "label": "“LO100 - 로그인 세션 만료” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i22",
+      "title": "LAND-GUEST-02",
+      "screens": [
+       {
+        "no": "LAND-GUEST-02",
+        "device": "모바일",
+        "node": "28306:215039"
+       }
+      ],
+      "spec": [
+       {
+        "label": "LAND-GUEST-02 안쪽 여백(위 오 아 왼)",
+        "from": "0 0 0 0",
+        "value": "0 0 100 0"
+       }
+      ]
+     },
+     {
+      "id": "i23",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "LAND-AUTH-03-b",
+        "device": "PC",
+        "node": "28512:4401"
+       },
+       {
+        "no": "LAND-AUTH-04-b",
+        "device": "모바일",
+        "node": "28512:4418"
+       },
+       {
+        "no": "LAND-AUTH-03-c",
+        "device": "PC",
+        "node": "28512:4442"
+       },
+       {
+        "no": "LAND-AUTH-04-c",
+        "device": "모바일",
+        "node": "28512:4459"
+       },
+       {
+        "no": "LAND-AUTH-09-g",
+        "device": "PC",
+        "node": "28512:5676"
+       },
+       {
+        "no": "LAND-AUTH-10-g",
+        "device": "모바일",
+        "node": "28512:5744"
+       },
+       {
+        "no": "LAND-AUTH-09-h",
+        "device": "PC",
+        "node": "28512:5803"
+       },
+       {
+        "no": "LAND-AUTH-10-h",
+        "device": "모바일",
+        "node": "28512:5877"
+       },
+       {
+        "no": "LAND-AUTH-09-i",
+        "device": "PC",
+        "node": "28512:5940"
+       },
+       {
+        "no": "LAND-AUTH-10-i",
+        "device": "모바일",
+        "node": "28512:6012"
+       },
+       {
+        "no": "LAND-AUTH-09-j",
+        "device": "PC",
+        "node": "28512:6075"
+       },
+       {
+        "no": "LAND-AUTH-10-j",
+        "device": "모바일",
+        "node": "28512:6184"
+       },
+       {
+        "no": "LAND-AUTH-09-k",
+        "device": "PC",
+        "node": "28512:6282"
+       },
+       {
+        "no": "LAND-AUTH-10-k",
+        "device": "모바일",
+        "node": "28512:6391"
+       },
+       {
+        "no": "Dim",
+        "device": "모바일",
+        "node": "28543:71061"
+       },
+       {
+        "no": "LAND-AUTH-07",
+        "device": "PC",
+        "node": "28517:63356"
+       },
+       {
+        "no": "LAND-AUTH-07-a",
+        "device": "PC",
+        "node": "28517:63374"
+       },
+       {
+        "no": "LAND-AUTH-07-b",
+        "device": "PC",
+        "node": "28517:63392"
+       },
+       {
+        "no": "LAND-AUTH-08",
+        "device": "모바일",
+        "node": "28517:63410"
+       },
+       {
+        "no": "LAND-AUTH-08-a",
+        "device": "모바일",
+        "node": "28517:63428"
+       },
+       {
+        "no": "LAND-AUTH-08-b",
+        "device": "모바일",
+        "node": "28517:63446"
+       },
+       {
+        "no": "LAND-AUTH-10-a",
+        "device": "모바일",
+        "node": "28517:63476"
+       },
+       {
+        "no": "LAND-AUTH-10-b",
+        "device": "모바일",
+        "node": "28517:63489"
+       },
+       {
+        "no": "LAND-AUTH-09",
+        "device": "PC",
+        "node": "28517:63558"
+       },
+       {
+        "no": "LAND-AUTH-09-c",
+        "device": "PC",
+        "node": "28517:63571"
+       },
+       {
+        "no": "LAND-AUTH-09-d",
+        "device": "PC",
+        "node": "28517:63584"
+       },
+       {
+        "no": "LAND-AUTH-09-e",
+        "device": "PC",
+        "node": "28517:63597"
+       },
+       {
+        "no": "LAND-AUTH-09-f",
+        "device": "PC",
+        "node": "28517:63610"
+       },
+       {
+        "no": "LAND-AUTH-09-a",
+        "device": "PC",
+        "node": "28517:63623"
+       },
+       {
+        "no": "LAND-AUTH-09-b",
+        "device": "PC",
+        "node": "28517:63636"
+       },
+       {
+        "no": "LAND-AUTH-10",
+        "device": "모바일",
+        "node": "28517:63649"
+       },
+       {
+        "no": "LAND-AUTH-10-c",
+        "device": "모바일",
+        "node": "28517:63662"
+       },
+       {
+        "no": "LAND-AUTH-10-d",
+        "device": "모바일",
+        "node": "28517:63675"
+       },
+       {
+        "no": "LAND-AUTH-10-e",
+        "device": "모바일",
+        "node": "28517:63688"
+       },
+       {
+        "no": "LAND-AUTH-10-f",
+        "device": "모바일",
+        "node": "28517:63701"
+       },
+       {
+        "no": "LAND-AUTH-11",
+        "device": "PC",
+        "node": "28517:63722"
+       },
+       {
+        "no": "LAND-AUTH-12",
+        "device": "모바일",
+        "node": "28517:63752"
+       },
+       {
+        "no": "LAND-AUTH-03",
+        "device": "PC",
+        "node": "28517:63790"
+       },
+       {
+        "no": "LAND-AUTH-04",
+        "device": "모바일",
+        "node": "28517:63805"
+       },
+       {
+        "no": "LAND-AUTH-03-a",
+        "device": "PC",
+        "node": "28517:63827"
+       },
+       {
+        "no": "LAND-AUTH-04-a",
+        "device": "모바일",
+        "node": "28517:63842"
+       }
+      ],
+      "spec": [
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-03-b (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-04-b (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-03-c (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-04-c (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-g (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-g (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-h (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-h (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-i (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-i (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-j (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-j (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-k (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-k (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "Dim (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-07 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-07-a (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-07-b (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-08 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-08-a (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-08-b (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-a (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-b (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-c (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-d (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-e (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-f (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-a (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-09-b (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-c (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-d (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-e (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-10-f (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-11 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-12 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-03 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-04 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-03-a (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-04-a (모바일)"
+       }
+      ]
+     },
+     {
+      "id": "i24",
+      "title": "LO200 - 로그인/회원가입 26.12.21",
+      "screens": [
+       {
+        "no": "LAND-AUTH-01-01 소셜 로그인 처리 중",
+        "device": "PC",
+        "node": "28512:5310"
+       },
+       {
+        "no": "LAND-AUTH-02-01 소셜 로그인 처리 중",
+        "device": "모바일",
+        "node": "28512:5337"
+       },
+       {
+        "no": "LO200 - 로그인/회원가입 26.12.21",
+        "device": "PC",
+        "node": "28517:63106"
+       },
+       {
+        "no": "LAND-AUTH-01",
+        "device": "PC",
+        "node": "28517:63116"
+       },
+       {
+        "no": "LAND-AUTH-02",
+        "device": "모바일",
+        "node": "28517:63143"
+       },
+       {
+        "no": "LAND-AUTH-05",
+        "device": "PC",
+        "node": "28517:63162"
+       },
+       {
+        "no": "LAND-HOME-02 모바일 홈",
+        "device": "모바일",
+        "node": "28517:63857"
+       }
+      ],
+      "spec": [
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-01-01 소셜 로그인 처리 중 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-02-01 소셜 로그인 처리 중 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LO200 - 로그인/회원가입 26.12.21 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-01 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-02 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-05 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-HOME-02 모바일 홈 (모바일)"
+       }
+      ]
+     },
+     {
+      "id": "i25",
+      "title": "LO100 - 로그인X(랜딩) 0907",
+      "screens": [
+       {
+        "no": "동작 안내 · 세션 만료",
+        "device": "PC",
+        "node": "28515:5904"
+       },
+       {
+        "no": "LAND-GUEST-01",
+        "device": "PC",
+        "node": "28517:64378"
+       },
+       {
+        "no": "LO100 - 로그인X(랜딩) 0907",
+        "device": "PC",
+        "node": "28517:64458"
+       },
+       {
+        "no": "LO100 - 로그인X(랜딩) 0907",
+        "device": "PC",
+        "node": "28517:64460"
+       },
+       {
+        "no": "LAND-GUEST-02",
+        "device": "모바일",
+        "node": "28517:64470"
+       },
+       {
+        "no": "LAND-GUEST-01-a",
+        "device": "PC",
+        "node": "28517:64539"
+       },
+       {
+        "no": "LAND-GUEST-02-a",
+        "device": "모바일",
+        "node": "28517:64683"
+       }
+      ],
+      "spec": [
+       {
+        "label": "새 화면",
+        "value": "동작 안내 · 세션 만료 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-GUEST-01 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LO100 - 로그인X(랜딩) 0907 (PC) 2개"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-GUEST-02 (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-GUEST-01-a (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-GUEST-02-a (모바일)"
+       }
+      ]
+     },
+     {
+      "id": "i26",
+      "title": "LO300 - 로그인O 0907",
+      "screens": [
+       {
+        "no": "LO300 - 로그인O 0907",
+        "device": "PC",
+        "node": "28517:63905"
+       },
+       {
+        "no": "Frame 2147228122/Menu/More_Vertical",
+        "device": "모바일",
+        "node": "28517:63920"
+       },
+       {
+        "no": "LAND-AUTH-05",
+        "device": "PC",
+        "node": "28517:63921"
+       },
+       {
+        "no": "LAND-AUTH-05",
+        "device": "PC",
+        "node": "28517:64090"
+       },
+       {
+        "no": "LAND-HOME-02 모바일 홈",
+        "device": "모바일",
+        "node": "28517:64275"
+       },
+       {
+        "no": "LAND-HOME-02 모바일 홈",
+        "device": "모바일",
+        "node": "28517:64318"
+       }
+      ],
+      "spec": [
+       {
+        "label": "새 화면",
+        "value": "LO300 - 로그인O 0907 (PC)"
+       },
+       {
+        "label": "새 화면",
+        "value": "Frame 2147228122/Menu/More_Vertical (모바일)"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-AUTH-05 (PC) 2개"
+       },
+       {
+        "label": "새 화면",
+        "value": "LAND-HOME-02 모바일 홈 (모바일) 2개"
+       }
+      ]
      }
     ]
-   },
-   "job": {
-    "type": "end",
-    "at": "2027-01-02 22:22",
-    "id": "t6b38faf9",
-    "state": "queued"
    }
   },
   {
