@@ -15,7 +15,7 @@ def main():
             print(json.dumps({'title': w['title'], 'link': w.get('link'), 'draft': w.get('draft')}, ensure_ascii=False, indent=1))
         elif c == 'tidy':
             D = S.check(json.load(open(rest[0], encoding='utf-8')))
-            def fn(w): w['draft'] = {'at': j, 'summary': D.get('summary', ''), **({'note': D['note']} if D.get('note') else {}), 'items': D['items']}; w.pop('job')
+            def fn(w): w['draft'] = {'at': j, 'summary': D.get('summary', ''), **({'note': D['note']} if D.get('note') else {}), **({'frames': w['draft']['frames']} if (w.get('draft') or {}).get('frames') else {}), 'items': D['items']}; w.pop('job')
             S.update(i, j, '변경점 다듬기', fn); print('반영 완료')
         elif c == 'fail': S.fail(i, j, rest[0]); print('반영 완료')
         else: sys.exit(__doc__)

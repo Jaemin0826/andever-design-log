@@ -6,7 +6,7 @@ class Problem(Exception):
     """사이트에 그대로 보여 줄 수 있는 오류"""
 
 COMPONENTS = '20973:175655'          # 💕 컴포넌트 페이지
-MAX_LINES = 80
+MAX_LINES = 200
 
 # ---------- 읽기 ----------
 def call(token, key, ids, version=None, depth=None):
@@ -183,10 +183,12 @@ class View:
             if self.T[p]['t'] == 'SECTION' and not AUTO.match(self.T[p]['n'].strip()): return self.T[p]['n'].strip()
             p = self.T[p]['p']
         return ''
-    def label(self, k):
+    def has(self, k, t):
+        return any(self.T[c]['t'] == t or self.has(c, t) for c in self.kids[k])
+    def label(self, k, hid=True):
         """시안 위에 놓은 제목·설명처럼 화면이 아닌 작은 요소"""
         e = self.T[k]; s = e['s']
-        return e['p'] in self.T and e['t'] not in ('COMPONENT', 'INSTANCE') and (e['t'] == 'TEXT' or s.get('vis') == '숨김' or (s.get('w') or 0) < 300 or (s.get('h') or 0) < 500)
+        return e['p'] in self.T and e['t'] not in ('COMPONENT', 'INSTANCE') and (e['t'] == 'TEXT' or (hid and s.get('vis') == '숨김') or (s.get('w') or 0) < 300 or ((s.get('h') or 0) < 500 and not self.has(k, 'INSTANCE')))
     def device(self, k):
         w = self.T[k]['s'].get('w') or 0
         return '모바일' if w <= 500 else '태블릿' if w <= 1100 else 'PC'
@@ -287,6 +289,11 @@ def draft(old, new):
         if room > 0: items.append({'id': f'i{len(items) + 1}', 'title': title, 'screens': screens, 'spec': spec[:room]})
     a, b, per, fresh, gone = edits(old['page'], new['page'])
     where = lambda V, k: {'no': short(V.title(k), 40), 'device': V.device(k), 'node': k}
+    # 시안 위에 놓은 제목·설명만 고친 것은 화면 변경이 아니므로 뺀다
+    memo = [k for k in per if (b if k in b.T else a).label(k, False)]
+    for k in memo: per.pop(k)
+    # 화면마다 변경·추가·삭제를 적어 둔다. 줄 수 제한과 상관없이 모두 남긴다
+    frames = [{**where(b if k in b.T else a, k), 'change': c} for c, L in (('변경', list(per)), ('추가', [k for k in fresh if not b.label(k)])) for k in L] + [{**where(a, k), 'change': '삭제'} for k in gone if not a.label(k)]
     # 공통 컴포넌트를 먼저 적는다
     ca, cb, cper, cnew, cgone = edits(old['comp'], new['comp'], True); N = new['comp']; sets = OrderedDict()
     full = lambda V, k: V.T[V.T[k]['p']]['n'] if V.T.get(V.T[k]['p'], {}).get('t') == 'COMPONENT_SET' else V.T[k]['n']
@@ -336,6 +343,6 @@ def draft(old, new):
             v = [n + (f' {len(x)}개' if len(x) > 1 else '') for n, x in names.items()]
             add(t, [where(V, k) for k in ks] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
     note = f'바뀐 곳이 많아 {MAX_LINES}줄까지만 보여요. 나머지 {used - MAX_LINES}줄은 빠졌어요.' if used > MAX_LINES else ''
-    if small: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small}개의 추가와 삭제는 적지 않았어요.').strip()
+    if small or memo: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small + len(memo)}개의 변경은 적지 않았어요.').strip()
     names = list(OrderedDict.fromkeys(x['title'] for x in items))
-    return {'summary': short(', '.join(names[:3]), 70) + (f' 외 {len(names) - 3}건' if len(names) > 3 else ''), 'note': note, 'items': items}
+    return {'summary': short(', '.join(names[:3]), 70) + (f' 외 {len(names) - 3}건' if len(names) > 3 else ''), 'note': note, 'frames': frames, 'items': items}
