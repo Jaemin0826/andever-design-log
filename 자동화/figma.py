@@ -289,6 +289,20 @@ def draft(old, new):
         if room > 0: items.append({'id': f'i{len(items) + 1}', 'title': title, 'screens': screens, 'spec': spec[:room]})
     a, b, per, fresh, gone = edits(old['page'], new['page'])
     where = lambda V, k: {'no': short(V.title(k), 40), 'device': V.device(k), 'node': k}
+    # 섹션을 통째로 복사해 두었거나 그 복사본을 지운 것은 화면 추가·삭제로 세지 않는다
+    def copied(V, k, other):
+        top = None; p = V.T[k]['p']
+        while p in V.T:
+            if V.T[p]['t'] == 'SECTION' and p not in other.T: top = p
+            p = V.T[p]['p']
+        return top and any(e['t'] == 'SECTION' and q != top and e['n'] == V.T[top]['n'] and q in other.T for q, e in V.T.items()) and V.T[top]['n'].strip()
+    dup = OrderedDict()
+    for V, O, L, t in ((b, a, fresh, '복사한'), (a, b, gone, '복사본을 지운')):
+        for k in list(L):
+            n = copied(V, k, O)
+            if n:
+                L.remove(k)
+                if not V.label(k): dup[(n, t)] = dup.get((n, t), 0) + 1
     # 시안 위에 놓은 제목·설명만 고친 것은 화면 변경이 아니므로 뺀다
     memo = [k for k in per if (b if k in b.T else a).label(k, False)]
     for k in memo: per.pop(k)
@@ -344,5 +358,6 @@ def draft(old, new):
             add(t, [where(V, k) for k in ks] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
     note = f'바뀐 곳이 많아 {MAX_LINES}줄까지만 보여요. 나머지 {used - MAX_LINES}줄은 빠졌어요.' if used > MAX_LINES else ''
     if small or memo: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small + len(memo)}개의 변경은 적지 않았어요.').strip()
+    for (n, t), c in dup.items(): note = (note + f" '{short(n, 24)}' 섹션을 통째로 {t} 화면 {c}개는 뺐어요.").strip()
     names = list(OrderedDict.fromkeys(x['title'] for x in items))
     return {'summary': short(', '.join(names[:3]), 70) + (f' 외 {len(names) - 3}건' if len(names) > 3 else ''), 'note': note, 'frames': frames, 'items': items}
