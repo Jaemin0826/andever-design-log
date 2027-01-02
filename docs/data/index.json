@@ -54,7 +54,7 @@
     }
    ],
    "draft": {
-    "at": "t6b38fb65",
+    "at": "t6b38fcf2",
     "auto": true,
     "summary": "LAND-AUTH-01, LAND-AUTH-02, LAND-AUTH-05 로그인·가입 직후 외 21건",
     "note": "시안 위 제목·설명 같은 작은 요소 50개의 변경은 적지 않았어요. '랜딩' 섹션을 통째로 복사한 화면 43개는 뺐어요.",
@@ -440,16 +440,6 @@
         "value": "앤에버"
        },
        {
-        "label": "NavBar “앤에버” 안 박재민 글자 굵기",
-        "from": "SemiBold",
-        "value": "Bold"
-       },
-       {
-        "label": "NavBar “앤에버” 안 박재민 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       },
-       {
         "label": "TopBanner 문구",
         "from": "컴포넌트 기본 문구",
         "value": "앤에버"
@@ -499,11 +489,6 @@
         "label": "TextInput 문구",
         "from": "앤애버",
         "value": "앤에버"
-       },
-       {
-        "label": "TextInput “앤에버” 안 강민FC 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
        }
       ]
      },
@@ -527,11 +512,6 @@
         "label": "TextInput 문구",
         "from": "앤애ㅂ",
         "value": "앤에ㅂ"
-       },
-       {
-        "label": "TextInput “앤에ㅂ” 안 강민FC 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
        }
       ]
      },
@@ -596,11 +576,6 @@
         "label": "문구",
         "from": "김강민",
         "value": "이밤토리"
-       },
-       {
-        "label": "“김강민” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
        }
       ]
      },
@@ -629,16 +604,6 @@
         "label": "문구",
         "from": "서비스 이용을 위한 약관에 동의해 주세요",
         "value": "서비스 이용을 위한 약관에 동의해 주세요."
-       },
-       {
-        "label": "“서비스 이용을 위한 약관에 동의해 주세요” 글자 굵기",
-        "from": "SemiBold",
-        "value": "Bold"
-       },
-       {
-        "label": "“서비스 이용을 위한 약관에 동의해 주세요” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
        }
       ]
      },
@@ -731,16 +696,6 @@
         "label": "문구",
         "from": "뚜루뚜빠라빠라",
         "value": "앤에버"
-       },
-       {
-        "label": "“뚜루뚜빠라빠라” 글자 굵기",
-        "from": "SemiBold",
-        "value": "Bold"
-       },
-       {
-        "label": "“뚜루뚜빠라빠라” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
        }
       ]
      },
@@ -919,11 +874,6 @@
         "value": "공개영상 미리 보기"
        },
        {
-        "label": "“공개영상 미리보기” 글꼴",
-        "from": "Pretendard",
-        "value": "Noto Sans KR"
-       },
-       {
         "label": "추가",
         "value": "웹 기본 배경 / 원본 동영상은 부모 채우기에 보존"
        },
@@ -944,11 +894,6 @@
        }
       ],
       "spec": [
-       {
-        "label": "“공개영상 미리보기” 글자 굵기",
-        "from": "SemiBold",
-        "value": "Bold"
-       },
        {
         "label": "Footer “경기도 시흥시 산기대학로 237 P동 306-…” 높이",
         "from": "658.1px",
@@ -1189,12 +1134,6 @@
       ]
      }
     ]
-   },
-   "job": {
-    "type": "end",
-    "at": "2027-01-02 22:22",
-    "id": "t6b38fcf2",
-    "state": "queued"
    }
   },
   {
