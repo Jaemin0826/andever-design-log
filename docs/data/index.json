@@ -49,14 +49,888 @@
    "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=25269-652170",
    "sessions": [
     {
-     "start": "2027-01-02 17:30"
+     "start": "2027-01-02 17:30",
+     "end": "2027-01-02 22:22"
     }
    ],
-   "job": {
-    "type": "end",
-    "at": "2027-01-02 22:22",
-    "id": "myegb1ow",
-    "state": "queued"
+   "draft": {
+    "at": "myegb1ow",
+    "auto": true,
+    "summary": "LO200 - 로그인/회원가입 26.12.21, LAND-AUTH-01, LAND-AUTH-02 외 18건",
+    "note": "바뀐 곳이 많아 80줄까지만 보여요. 나머지 83줄은 빠졌어요. 시안 위 제목·설명 같은 작은 요소 116개의 추가와 삭제는 적지 않았어요.",
+    "items": [
+     {
+      "id": "i1",
+      "title": "LO200 - 로그인/회원가입 26.12.21",
+      "screens": [
+       {
+        "no": "LO200 - 로그인/회원가입 26.12.21",
+        "device": "PC",
+        "node": "28306:214628"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "로그인",
+        "value": "로그인 · 웹"
+       },
+       {
+        "label": "“로그인” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i2",
+      "title": "LAND-AUTH-01",
+      "screens": [
+       {
+        "no": "LAND-AUTH-01",
+        "device": "PC",
+        "node": "28306:214636"
+       }
+      ],
+      "spec": [
+       {
+        "label": "LAND-AUTH-01 배경색",
+        "from": "#19191F",
+        "value": "#1F1F24"
+       },
+       {
+        "label": "“모든 순간을 프로처럼, &ever” 영역 간격",
+        "from": "36px",
+        "value": "64px"
+       },
+       {
+        "label": "“애플로 시작하기” 영역 간격",
+        "from": "8px",
+        "value": "12px"
+       },
+       {
+        "label": "CTA_Login 모서리",
+        "from": "16",
+        "value": "12"
+       },
+       {
+        "label": "CTA_Login 간격",
+        "from": "자동",
+        "value": "10px"
+       },
+       {
+        "label": "CTA_Login 안 Frame 2147227910 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "CTA_Login “애플로 시작하기” 배경색",
+        "from": "#FFFFFF",
+        "value": "#000000"
+       },
+       {
+        "label": "CTA_Login “애플로 시작하기” 모서리",
+        "from": "16",
+        "value": "12"
+       },
+       {
+        "label": "CTA_Login “애플로 시작하기” 간격",
+        "from": "자동",
+        "value": "10px"
+       },
+       {
+        "label": "CTA_Login “애플로 시작하기” 안 Vector",
+        "from": "컴포넌트 기본값",
+        "value": "따로 고친 값"
+       },
+       {
+        "label": "CTA_Login 문구",
+        "from": "컴포넌트 기본 문구",
+        "value": "애플로 시작하기"
+       },
+       {
+        "label": "CTA_Login “애플로 시작하기” 안 Frame 2147227910 표시",
+        "from": "보임",
+        "value": "숨김"
+       }
+      ]
+     },
+     {
+      "id": "i3",
+      "title": "LAND-AUTH-02",
+      "screens": [
+       {
+        "no": "LAND-AUTH-02",
+        "device": "모바일",
+        "node": "28306:214663"
+       }
+      ],
+      "spec": [
+       {
+        "label": "LAND-AUTH-02 배경색",
+        "from": "#19191F",
+        "value": "#1F1F24"
+       },
+       {
+        "label": "“모든 순간을 프로처럼, &ever” 영역 안쪽 여백(위 오 아 왼)",
+        "from": "0 0 0 0",
+        "value": "0 0 40 0"
+       },
+       {
+        "label": "“모든 순간을 프로처럼, &ever” 영역 안쪽 여백(위 오 아 왼)",
+        "from": "0 0 0 0",
+        "value": "172 0 0 0"
+       },
+       {
+        "label": "LNB 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "추가",
+        "value": "NavBar"
+       }
+      ]
+     },
+     {
+      "id": "i4",
+      "title": "LO200 - 로그인/회원가입 26.12.21",
+      "screens": [
+       {
+        "no": "LO200 - 로그인/회원가입 26.12.21",
+        "device": "PC",
+        "node": "28306:214740"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "로그인/회원가입 시 - 개인페이지로 랜딩 (모바일은 홈)",
+        "value": "복귀 주소가 없을 때 · PC 내 기록 / 모바일 홈"
+       },
+       {
+        "label": "“로그인/회원가입 시 - 개인페이지로 랜딩 (모…” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i5",
+      "title": "LAND-AUTH-05 로그인·가입 직후",
+      "screens": [
+       {
+        "no": "LAND-AUTH-05 로그인·가입 직후",
+        "device": "PC",
+        "node": "28306:214818"
+       }
+      ],
+      "spec": [
+       {
+        "label": "NavBar 문구",
+        "from": "뚜루뚜빠라빠라",
+        "value": "앤에버"
+       },
+       {
+        "label": "NavBar “앤에버” 안 박재민 글자 굵기",
+        "from": "SemiBold",
+        "value": "Bold"
+       },
+       {
+        "label": "NavBar “앤에버” 안 박재민 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       },
+       {
+        "label": "TopBanner 문구",
+        "from": "컴포넌트 기본 문구",
+        "value": "앤에버"
+       }
+      ]
+     },
+     {
+      "id": "i6",
+      "title": "LAND-AUTH-05 로그인·가입 직후 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-05 로그인·가입 직후",
+        "device": "PC",
+        "node": "28306:214818"
+       },
+       {
+        "no": "LAND-HOME-01 내 기록",
+        "device": "PC",
+        "node": "28333:73897"
+       }
+      ],
+      "spec": [
+       {
+        "label": "SidePannel 안 Frame 2147239736 표시",
+        "from": "보임",
+        "value": "숨김"
+       }
+      ]
+     },
+     {
+      "id": "i7",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10517"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 O",
+        "value": "이름·성별 입력 완료"
+       },
+       {
+        "label": "“유효성 O” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i8",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10519"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 검사x - 형식오류",
+        "value": "이름 - 형식 오류"
+       },
+       {
+        "label": "“유효성 검사x - 형식오류” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i9",
+      "title": "LAND-AUTH-10-a 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-10-a",
+        "device": "모바일",
+        "node": "28323:10714"
+       },
+       {
+        "no": "LAND-AUTH-09-a",
+        "device": "PC",
+        "node": "28323:10847"
+       }
+      ],
+      "spec": [
+       {
+        "label": "TextInput 문구",
+        "from": "앤애버",
+        "value": "앤에버"
+       },
+       {
+        "label": "TextInput “앤에버” 안 강민FC 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i10",
+      "title": "LAND-AUTH-10-b 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-10-b",
+        "device": "모바일",
+        "node": "28323:10725"
+       },
+       {
+        "no": "LAND-AUTH-09-b",
+        "device": "PC",
+        "node": "28323:10858"
+       }
+      ],
+      "spec": [
+       {
+        "label": "TextInput 문구",
+        "from": "앤애ㅂ",
+        "value": "앤에ㅂ"
+       },
+       {
+        "label": "TextInput “앤에ㅂ” 안 강민FC 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i11",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10738"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 검사x - 글자 수 및 특수기호",
+        "value": "닉네임 - 글자 수 오류"
+       },
+       {
+        "label": "“유효성 검사x - 글자 수 및 특수기호” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i12",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10740"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 검사x - 공백",
+        "value": "닉네임 - 공백 오류"
+       },
+       {
+        "label": "“유효성 검사x - 공백” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i13",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10742"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 검사x - 사용중인 닉네임",
+        "value": "닉네임 - 이미 사용 중"
+       },
+       {
+        "label": "“유효성 검사x - 사용중인 닉네임” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i14",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10744"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "유효성 검사x - 막아야할일있을때, 사용하는 에러케이스",
+        "value": "닉네임 중복확인 요청 실패"
+       },
+       {
+        "label": "“유효성 검사x - 막아야할일있을때, 사용하는 …” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i15",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10746"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "닉네임 - 유효성 O",
+        "value": "닉네임 - 사용 가능"
+       },
+       {
+        "label": "“닉네임 - 유효성 O” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i16",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10748"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "닉네임 다시 입력시",
+        "value": "닉네임 수정 후 재확인"
+       },
+       {
+        "label": "“닉네임 다시 입력시” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i17",
+      "title": "LAND-AUTH-09-f 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-09-f",
+        "device": "PC",
+        "node": "28323:10836"
+       },
+       {
+        "no": "LAND-AUTH-10-f",
+        "device": "모바일",
+        "node": "28323:10913"
+       }
+      ],
+      "spec": [
+       {
+        "label": "TextInput 문구",
+        "from": "4/30",
+        "value": "3/30"
+       }
+      ]
+     },
+     {
+      "id": "i18",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28323:10924"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "회원가입 완료시",
+        "value": "회원가입 완료"
+       },
+       {
+        "label": "“회원가입 완료시” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i19",
+      "title": "LAND-AUTH-11",
+      "screens": [
+       {
+        "no": "LAND-AUTH-11",
+        "device": "PC",
+        "node": "28323:10932"
+       }
+      ],
+      "spec": [
+       {
+        "label": "NavBar “앤에버” 옵션 login",
+        "from": "false",
+        "value": "true"
+       }
+      ]
+     },
+     {
+      "id": "i20",
+      "title": "LAND-AUTH-11 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-11",
+        "device": "PC",
+        "node": "28323:10932"
+       },
+       {
+        "no": "LAND-AUTH-12",
+        "device": "모바일",
+        "node": "28323:10960"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "김강민",
+        "value": "이밤토리"
+       },
+       {
+        "label": "“김강민” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i21",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28306:214674"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "회원가입 - 약관동의 [동의X]",
+        "value": "회원가입 - 약관 동의 [미동의]"
+       },
+       {
+        "label": "“회원가입 - 약관동의 [동의X]” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i22",
+      "title": "LAND-AUTH-03 외 2곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-03",
+        "device": "PC",
+        "node": "28306:214696"
+       },
+       {
+        "no": "LAND-AUTH-04",
+        "device": "모바일",
+        "node": "28306:214682"
+       },
+       {
+        "no": "LAND-AUTH-03-a",
+        "device": "PC",
+        "node": "28306:214729"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "서비스 이용을 위한 약관에 동의해 주세요",
+        "value": "서비스 이용을 위한 약관에 동의해 주세요."
+       },
+       {
+        "label": "“서비스 이용을 위한 약관에 동의해 주세요” 글자 굵기",
+        "from": "SemiBold",
+        "value": "Bold"
+       },
+       {
+        "label": "“서비스 이용을 위한 약관에 동의해 주세요” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i23",
+      "title": "LAND-AUTH-03 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-03",
+        "device": "PC",
+        "node": "28306:214696"
+       },
+       {
+        "no": "LAND-AUTH-03-a",
+        "device": "PC",
+        "node": "28306:214729"
+       }
+      ],
+      "spec": [
+       {
+        "label": "“만 14세 이상입니다” 영역 배치 방향",
+        "from": "없음",
+        "value": "세로"
+       },
+       {
+        "label": "“만 14세 이상입니다” 영역 간격",
+        "from": "없음",
+        "value": "0px"
+       },
+       {
+        "label": "“만 14세 이상입니다” 영역 안쪽 여백(위 오 아 왼)",
+        "from": "없음",
+        "value": "0 0 0 0"
+       }
+      ]
+     },
+     {
+      "id": "i24",
+      "title": "LAND-AUTH-03 외 3곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-03",
+        "device": "PC",
+        "node": "28306:214696"
+       },
+       {
+        "no": "LAND-AUTH-04",
+        "device": "모바일",
+        "node": "28306:214682"
+       },
+       {
+        "no": "LAND-AUTH-03-a",
+        "device": "PC",
+        "node": "28306:214729"
+       },
+       {
+        "no": "LAND-AUTH-04-a",
+        "device": "모바일",
+        "node": "28306:214715"
+       }
+      ],
+      "spec": [
+       {
+        "label": "ToggleContainer 문구",
+        "from": "컴포넌트 기본 문구",
+        "value": "서비스 이용약관"
+       },
+       {
+        "label": "추가",
+        "value": "ToggleContainer “만 14세 이상입니다”"
+       },
+       {
+        "label": "추가",
+        "value": "ToggleContainer “제품 및 서비스 환불 정책”"
+       }
+      ]
+     },
+     {
+      "id": "i25",
+      "title": "회원가입",
+      "screens": [
+       {
+        "no": "회원가입",
+        "device": "PC",
+        "node": "28306:214707"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "회원가입 - 약관동의 [동의O]",
+        "value": "회원가입 - 약관 동의 [전체 동의]"
+       },
+       {
+        "label": "“회원가입 - 약관동의 [동의O]” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i26",
+      "title": "LAND-AUTH-06 모바일 홈",
+      "screens": [
+       {
+        "no": "LAND-AUTH-06 모바일 홈",
+        "device": "모바일",
+        "node": "28333:78406"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "뚜루뚜빠라빠라",
+        "value": "앤에버"
+       },
+       {
+        "label": "“뚜루뚜빠라빠라” 글자 굵기",
+        "from": "SemiBold",
+        "value": "Bold"
+       },
+       {
+        "label": "“뚜루뚜빠라빠라” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i27",
+      "title": "LAND-AUTH-06 모바일 홈 외 1곳",
+      "screens": [
+       {
+        "no": "LAND-AUTH-06 모바일 홈",
+        "device": "모바일",
+        "node": "28333:78406"
+       },
+       {
+        "no": "LAND-HOME-02 모바일 홈",
+        "device": "모바일",
+        "node": "28345:9448"
+       }
+      ],
+      "spec": [
+       {
+        "label": "NavBar 옵션 type",
+        "from": "glass",
+        "value": "Default"
+       }
+      ]
+     },
+     {
+      "id": "i28",
+      "title": "LO200-04 · 화면명",
+      "screens": [
+       {
+        "no": "LO200-04 · 화면명",
+        "device": "PC",
+        "node": "28306:214844"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "로그인O - 탈퇴 처리된 계정",
+        "value": "탈퇴 계정 · 다른 계정으로 로그인"
+       },
+       {
+        "label": "“로그인O - 탈퇴 처리된 계정” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i29",
+      "title": "LO200-04 · 번호",
+      "screens": [
+       {
+        "no": "LO200-04 · 번호",
+        "device": "PC",
+        "node": "28306:214848"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "LO301",
+        "value": "LO200-04"
+       },
+       {
+        "label": "“LO301” 글꼴",
+        "from": "Pretendard",
+        "value": "Inter"
+       }
+      ]
+     },
+     {
+      "id": "i30",
+      "title": "LO300 - 로그인O 0907",
+      "screens": [
+       {
+        "no": "LO300 - 로그인O 0907",
+        "device": "PC",
+        "node": "28306:214861"
+       }
+      ],
+      "spec": [
+       {
+        "label": "문구",
+        "from": "로그인O - Default",
+        "value": "로그인 후 기본 화면"
+       },
+       {
+        "label": "“로그인O - Default” 글꼴",
+        "from": "Pretendard",
+        "value": "Noto Sans KR"
+       }
+      ]
+     },
+     {
+      "id": "i31",
+      "title": "Frame 2147228122/Menu/More_Vertical",
+      "screens": [
+       {
+        "no": "Frame 2147228122/Menu/More_Vertical",
+        "device": "모바일",
+        "node": "28306:214884"
+       }
+      ],
+      "spec": [
+       {
+        "label": "Frame 2147228122/Menu/More_Vertic… 표시",
+        "from": "보임",
+        "value": "숨김"
+       }
+      ]
+     },
+     {
+      "id": "i32",
+      "title": "LAND-AUTH-01-04 탈퇴 계정",
+      "screens": [
+       {
+        "no": "LAND-AUTH-01-04 탈퇴 계정",
+        "device": "PC",
+        "node": "28333:75130"
+       }
+      ],
+      "spec": [
+       {
+        "label": "LAND-AUTH-01-04 탈퇴 계정 배경색",
+        "from": "#1D1D24",
+        "value": "#19191F"
+       },
+       {
+        "label": "영역 표시",
+        "from": "보임",
+        "value": "숨김"
+       },
+       {
+        "label": "삭제",
+        "from": "SidePannel"
+       },
+       {
+        "label": "삭제",
+        "from": "“OVR” 영역"
+       }
+      ]
+     }
+    ]
    }
   },
   {
