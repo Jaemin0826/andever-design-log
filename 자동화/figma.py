@@ -297,7 +297,7 @@ def draft(old, new):
             p = V.T[p]['p']
         return top and any(e['t'] == 'SECTION' and q != top and e['n'] == V.T[top]['n'] and q in other.T for q, e in V.T.items()) and V.T[top]['n'].strip()
     dup = OrderedDict()
-    for V, O, L, t in ((b, a, fresh, '복사한'), (a, b, gone, '복사본을 지운')):
+    for V, O, L, t in ((b, a, fresh, '섹션을 통째로 복사한'), (a, b, gone, '섹션의 복사본을 지우며 없어진')):
         for k in list(L):
             n = copied(V, k, O)
             if n:
@@ -358,6 +358,6 @@ def draft(old, new):
             add(t, [where(V, k) for k in ks] if new_ else [], [('새 화면', None, x) if new_ else ('삭제된 화면', x, None) for x in v])
     note = f'바뀐 곳이 많아 {MAX_LINES}줄까지만 보여요. 나머지 {used - MAX_LINES}줄은 빠졌어요.' if used > MAX_LINES else ''
     if small or memo: note = (note + f' 시안 위 제목·설명 같은 작은 요소 {small + len(memo)}개의 변경은 적지 않았어요.').strip()
-    for (n, t), c in dup.items(): note = (note + f" '{short(n, 24)}' 섹션을 통째로 {t} 화면 {c}개는 뺐어요.").strip()
+    for (n, t), c in dup.items(): note = (note + f" '{short(n, 24)}' {t} 화면 {c}개는 뺐어요.").strip()
     names = list(OrderedDict.fromkeys(x['title'] for x in items))
     return {'summary': short(', '.join(names[:3]), 70) + (f' 외 {len(names) - 3}건' if len(names) > 3 else ''), 'note': note, 'frames': frames, 'items': items}

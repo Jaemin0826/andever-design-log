@@ -102,6 +102,11 @@ article{max-width:760px;padding:14px 0 20px}article dl{gap:6px}article dl div{di
 @media(max-width:700px){.vt{flex-wrap:wrap}.vb{flex:1 0 100%}.vt>.st{padding:0 12px 6px}.sm ul{left:0;right:auto}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nw{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#f55a0b}
 #rz{display:none}@media(min-width:701px){#rz{display:block;position:fixed;z-index:7;top:0;bottom:0;left:calc(var(--pw,300px) - 6px);width:12px;cursor:col-resize;touch-action:none;outline:none}#rz::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:2px;background:#17181c00;transition:background-color .15s .06s}#rz:hover::before,.rs #rz::before{background:#17181c26}#rz:focus-visible::before{background:#d9480f}.fd #rz{display:none}.app.rs{transition:none;cursor:col-resize;user-select:none}}
+.sgs{display:flex;flex-wrap:wrap;gap:0 12px}.sg.big{display:flex;width:fit-content;margin-top:14px}.sg.big+.sg,.sg.big+.sgs>.sg{margin-top:12px;background:none;padding:0}.sg.big+.sg button,.sgs .sg button{min-height:32px;padding:0 12px;font-size:14px}.sg.big+.sg [aria-pressed=true]::before,.sgs [aria-pressed=true]::before{background:var(--soft);box-shadow:none}.sgs .sg+.sg{padding-left:12px!important;border-radius:0;box-shadow:-1px 0 #e3e5ea}
+.fc{margin-top:8px}.ff{margin:6px 0 0;padding:0;list-style:none}.ff li{display:flex;align-items:flex-start;gap:4px;margin:0 -10px}.ff details{flex:1;min-width:0;margin:0}.ff summary,.fp{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:14px;color:inherit;font-size:15px}.fp{flex:1;min-width:0}.ff summary:hover{background:var(--soft)}.ff summary::after{flex:none;margin:0 4px 3px 2px;color:#5d616b}.ff summary span:nth-of-type(2),.fp span:nth-of-type(2){flex:1;min-width:0}.ff small{color:#5d616b;font-size:14px}.ff dl{gap:6px;padding:4px 10px 16px 58px}.ff dl div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 14px;font-size:14px}.ff .no{display:block;margin:0}
+.cb{flex:none;padding:1px 8px;border-radius:7px;font-size:13px;font-weight:600}.cb.mod{background:#eeeeef;color:#4a4d57}.cb.add{background:#e2f5ec;color:#11734f}.cb.del{background:#fdeaec;color:#b91c28}.fo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#5d616b}.fo:hover{background:var(--soft);color:var(--ink)}.fo svg{width:18px;height:18px}
+@container bd (max-width:560px){.sgs .sg+.sg{padding-left:0!important;box-shadow:none}}
+@media(max-width:700px){.ff dl{padding-left:10px}.ff dl div{grid-template-columns:minmax(0,1fr)}}
 /* 넓은 화면: 제목 오른쪽 끝에 버튼을 모은다. 순서는 주요 버튼, Figma, 상태, 더보기 */
 @container bd (min-width:700px){#p{flex-wrap:nowrap;align-items:flex-start}#hd,#hd>.act{display:contents}.tt{flex:1 1 0;padding-right:24px;min-height:56px;align-content:center}#p .b,#p .dd{flex:none;margin-top:6px}#p .mo{order:3;margin-left:-4px;margin-right:-10px}#hd .mo>div{left:auto;right:0;transform-origin:calc(100% - 20px) 0}}
 </style></head><body>
@@ -143,26 +148,45 @@ const kind=(x,y)=>{const l=y.label,v=String(y.value??y.from??'');
 const pad=y=>{const f=String(y.from??'').split(' '),t=String(y.value??'').split(' ');if(!y.label.includes('(위 오 아 왼)')||f.length!==4||t.length!==4)return null;
  const m=new Map();['위','오른쪽','아래','왼쪽'].forEach((n,k)=>{if(f[k]!==t[k]){const q=f[k]+'|'+t[k];m.set(q,[...(m.get(q)||[]),n])}});
  return[...m].map(([q,n])=>{const[a,b]=q.split('|'),h=n.join();return`<span class="ln">${n.length===4?'전체':h==='위,아래'?'위아래':h==='오른쪽,왼쪽'?'좌우':n.join('·')} <del>${esc(a)}</del> → <ins>${esc(b)}</ins></span>`}).join('')};
+const chg=y=>/^추가/.test(y.label)&&y.from===undefined?`<ins>${esc(y.value)}</ins>`:/^삭제/.test(y.label)&&y.value===undefined?`<del>${esc(y.from)}</del>`:was(y);
 const bare=t=>t.replace(/^(PC|모바일|태블릿)\s*·\s*/,''),nm=t=>t.replace(/\s*\/\s*(PC|Mobile|모바일)(?=\s*\/|\s*$)/i,'');
 const shown=new Set(),link=(s,t)=>file?`<a target="_blank" rel="noopener" href="https://www.figma.com/design/${encodeURIComponent(file)}/?node-id=${encodeURIComponent(s.node.replace(':','-'))}">${esc(t)}</a>`:esc(t);
 const places=(L,k)=>{if(!L.length)return'';const c={},n={};L.forEach(s=>n[s.no]=(n[s.no]||0)+1);const h=L.map(s=>{c[s.no]=(c[s.no]||0)+1;return`<li>${link(s,nm(s.no)+(n[s.no]>1?` (${c[s.no]})`:''))}</li>`}).join('');
  return L.length<3?`<ul class="pl">${h}</ul>`:`<details data-k="${esc(k)}" ${shown.has(k)?'open':''}><summary>화면 ${L.length}개</summary><ul class="pl">${h}</ul></details>`};
-let dev='';
+let dev='',vw='',ch='';
+// 화면마다 변경·추가·삭제. 예전 기록에는 따로 없어서 변경점에서 되짚는다
+const CH=['변경','추가','삭제'],frames=D=>{if(D.frames)return D.frames;const M=new Map(),out=[];
+ for(const x of D.items||[]){const n=x.spec.some(y=>y.label==='새 화면');for(const s of x.screens||[])if(/^(PC|모바일|태블릿)$/.test(s.device)&&!/^공통:/.test(x.title)&&(!M.has(s.node)||n))M.set(s.node,{...s,change:n?'추가':'변경'});
+  for(const y of x.spec)if(y.label==='삭제된 화면'){const m=/^(.*) \((PC|모바일|태블릿)\)/.exec(y.from||'');if(m)out.push({no:m[1],device:m[2],node:'',change:'삭제'})}}
+ return[...M.values(),...out]};
+const seg=(name,at,L,label)=>`<div class="sg" role="group" aria-label="${label}">${L.map(([k,t,n])=>`<button data-${name}="${k}" aria-pressed="${k===at}">${t}${n===undefined?'':` <small>${n}</small>`}</button>`).join('')}</div>`;
+// 화면별: 화면 하나가 한 줄이고, 누르면 그 화면에서 바뀐 점만 펼쳐진다
+function byFrame(D,id){
+ const F=frames(D),dv=['PC','태블릿','모바일'].filter(d=>F.some(f=>f.device===d)),use=dv.includes(dev)?[dev]:dv,A=F.filter(f=>!ch||f.change===ch);
+ const line=y=>{const q=pad(y);return`<div><dt>${esc(q?y.label.replace('(위 오 아 왼)','').replace(/\s+/g,' ').trim():y.label)}</dt><dd>${q||chg(y)}</dd></div>`};
+ const col=d=>{const L=A.filter(f=>f.device===d).sort((a,b)=>nm(a.no).localeCompare(nm(b.no),'ko',{numeric:true})),n={},c={};L.forEach(f=>n[f.no]=(n[f.no]||0)+1);
+  return L.map(f=>{c[f.no]=(c[f.no]||0)+1;const t=nm(f.no)+(n[f.no]>1?` (${c[f.no]})`:''),R=f.change==='변경'?(D.items||[]).filter(x=>(x.screens||[]).some(s=>s.node===f.node)).flatMap(x=>x.spec):[],k=`${id}/f/${f.node}`,
+   b=`<span class="cb ${{변경:'mod',추가:'add',삭제:'del'}[f.change]}">${f.change}</span>`,go=f.node&&f.change!=='삭제'&&file?`<a class="fo" target="_blank" rel="noopener" aria-label="${esc(t)} Figma에서 열기" href="https://www.figma.com/design/${encodeURIComponent(file)}/?node-id=${encodeURIComponent(f.node.replace(':','-'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L17 7M9.5 7H17v7.5"/></svg></a>`:'';
+   return`<li>${R.length?`<details data-k="${esc(k)}" ${shown.has(k)?'open':''}><summary>${b}<span>${esc(t)}</span><small>${R.length}</small></summary><dl>${R.map(line).join('')}</dl></details>`:`<p class="fp">${b}<span>${esc(t)}</span></p>`}${go}</li>`}).join('')};
+ const N=k=>F.filter(f=>(!k||f.change===k)&&use.includes(f.device)).length;
+ return`<div class="sgs">${dv.length>1?seg('dev',use.length>1?'':use[0],[['','전체'],...dv.map(d=>[d,d])],'기기'):''}${seg('ch',ch,[['','전체',N('')],...CH.map(k=>[k,k,N(k)])],'변경 종류')}</div>`+(use.some(d=>A.some(f=>f.device===d))?`<div class="cols fc" style="--n:${use.length}">${use.map(d=>`<div><p class="dv">${d}</p><ul class="ff">${col(d)||'<li class="no">해당하는 화면이 없어요.</li>'}</ul></div>`).join('')}</div>`:`<div class="em"><b>${ch?ch+'된 화면이 없어요':'바뀐 화면이 없어요'}</b></div>`)}
+// 바뀐 내용으로 볼지 화면별로 볼지
+const body=(D,id,key)=>seg('vw',vw,[['','바뀐 내용'],['f','화면별',frames(D).length]],'보는 방식').replace('class="sg"','class="sg big"')+(vw?byFrame(D,id):board(D.items||[],id,key,true));
 // key를 넘기면 줄마다 빼기 버튼을 붙인다
 function board(items,id,key,pick){
  const D=['PC','태블릿','모바일'].filter(d=>items.some(x=>(x.screens||[]).some(s=>s.device===d))),use=pick&&D.includes(dev)?[dev]:D;
  const card=(x,i,K,d)=>{const S=(x.screens||[]).filter(s=>!d||s.device===d);
   const R=x.spec.map((y,j)=>[y,j]).filter(([y])=>kind(x,y)===K);if(!R.length)return'';
-  return`<article><h4>${esc(d?bare(x.title):x.title)}</h4><dl>${R.map(([y,j])=>{const k=key&&`${key}/${i}/${j}`,o=k&&cut.has(k),q=pad(y);return`<div class="${o?'off':''}"><dt>${esc(q?y.label.replace('(위 오 아 왼)','').replace(/\s+/g,' ').trim():y.label)}</dt><dd>${q||(/^추가/.test(y.label)&&y.from===undefined?`<ins>${esc(y.value)}</ins>`:/^삭제/.test(y.label)&&y.value===undefined?`<del>${esc(y.from)}</del>`:was(y))}</dd>${k?`<button class="cut" data-cut="${esc(k)}" aria-label="${esc(`${x.title}, ${y.label} ${o?'되돌리기':'빼기'}`)}">${o?'되돌리기':'빼기'}</button>`:''}</div>`}).join('')}</dl>${places(S,`${id}/${i}/${K}/${d}`)}</article>`};
+  return`<article><h4>${esc(d?bare(x.title):x.title)}</h4><dl>${R.map(([y,j])=>{const k=key&&`${key}/${i}/${j}`,o=k&&cut.has(k),q=pad(y);return`<div class="${o?'off':''}"><dt>${esc(q?y.label.replace('(위 오 아 왼)','').replace(/\s+/g,' ').trim():y.label)}</dt><dd>${q||chg(y)}</dd>${k?`<button class="cut" data-cut="${esc(k)}" aria-label="${esc(`${x.title}, ${y.label} ${o?'되돌리기':'빼기'}`)}">${o?'되돌리기':'빼기'}</button>`:''}</div>`}).join('')}</dl>${places(S,`${id}/${i}/${K}/${d}`)}</article>`};
  const free=x=>!(x.screens||[]).some(s=>D.includes(s.device))||/^공통:/.test(x.title);
  return(pick&&D.length>1?`<div class="sg" role="group" aria-label="기기">${['',...D].map(d=>`<button data-dev="${d}" aria-pressed="${d===(use.length>1?'':use[0])}">${d||'전체'}</button>`).join('')}</div>`:'')+KD.map(K=>{
   const all=items.map((x,i)=>free(x)?card(x,i,K,''):'').join(''),C=use.map(d=>[d,items.map((x,i)=>free(x)?'':(x.screens||[]).some(s=>s.device===d)?card(x,i,K,d):'').join('')]),some=C.some(c=>c[1]);
   return all||some?`<div class="kd"><h3>${K} <span>${KH[K]}</span></h3>${all}${some?`<div class="cols" style="--n:${use.length}">${C.map(([d,h])=>`<div><p class="dv">${d}</p>${h||'<p class="no">바뀐 점 없음</p>'}</div>`).join('')}</div>`:''}</div>`:''}).join('');
 }
-const review=w=>{const L=w.draft.items||[];return`<div class="chk"><div><h2>확인해 주세요</h2><p>${L.length?'올리면 새 버전으로 기록돼요. 필요 없는 줄은 빼 주세요.':'시작할 때와 달라진 점을 찾지 못했어요.'}</p>${w.draft.note?`<p>${esc(w.draft.note)}</p>`:''}</div><div class="act">${L.length?'<button class="b k" data-a="publish">올리기</button>':''}${L.length&&w.draft.auto?'<button class="b" data-a="tidy">Claude로 정리</button>':''}<button class="b${L.length?' no-r':''}" data-a="drop">${L.length?'기록하지 않기':'닫기'}</button></div></div>`+board(L,w.id,`${w.id}/${w.draft.at}`,true)};
+const review=w=>{const L=w.draft.items||[];return`<div class="chk"><div><h2>확인해 주세요</h2><p>${L.length?'올리면 새 버전으로 기록돼요. 필요 없는 줄은 빼 주세요.':'시작할 때와 달라진 점을 찾지 못했어요.'}</p>${w.draft.note?`<p>${esc(w.draft.note)}</p>`:''}</div><div class="act">${L.length?'<button class="b k" data-a="publish">올리기</button>':''}${L.length&&w.draft.auto?'<button class="b" data-a="tidy">Claude로 정리</button>':''}<button class="b${L.length?' no-r':''}" data-a="drop">${L.length?'기록하지 않기':'닫기'}</button></div></div>`+(L.length?body(w.draft,w.id,`${w.id}/${w.draft.at}`):'')};
 // 한 버전에서 달라진 화면. 첫 버전은 전체 내용을 보여준다
 function changes(V,i,pick){
- if(V[i].delta)return board(V[i].items,V[i].v+V[i].date+V[i].time,'',pick)||'<p class="e">달라진 점이 없어요.</p>';
+ if(V[i].delta)return V[i].items.length?body(V[i],V[i].v+V[i].date+V[i].time,''):'<p class="e">달라진 점이 없어요.</p>';
  const b=V[i].items,a=V[i-1]?.items;let h='';const num=[];
  for(const x of b){const o=a?.find(y=>y.id===x.id);if(!o){h+=box(x,a?' (새 화면)':'',all(x));continue}
   const d=diff(o,x);if(d.length)h+=box(x,'',d);
@@ -315,13 +339,14 @@ const act=e=>{const c=e.target.closest('[data-cut]');if(c){const k=c.dataset.cut
  const vb=e.target.closest('[data-ver]');if(vb){const k=vb.dataset.ver;history.replaceState(null,'',`#${cw.id}/${vb.getAttribute('aria-expanded')==='true'?'-':k}`);draw();document.querySelector(`[data-ver="${k}"]`)?.focus({preventScroll:true});return}
  const ve=e.target.closest('[data-vname]');if(ve){vx={id:cw.id,t:cw.title,v:ve.dataset.vname};$('vi').value=cw.versions.find(x=>x.v===vx.v).name||'';$('vi').placeholder=num(vx.v);$('vm').textContent='';$('dv').showModal();$('vi').select();return}
  const g=e.target.closest('[data-dev]');if(g){dev=g.dataset.dev;glide(g,`[data-dev="${dev}"]`);return}
+ for(const n of['vw','ch']){const b=e.target.closest(`[data-${n}]`);if(b){n==='vw'?vw=b.dataset.vw:ch=b.dataset.ch;glide(b,`[data-${n}="${b.dataset[n]}"]`);return}}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,w=cw;need(async()=>{
  if(a==='edit'){more(false);return form(w)}
  const go=async(m,f)=>{b.disabled=true;try{await save(`${m}: ${w.title}`,L=>f(one(L,w.id)))}catch(x){fail(x);b.disabled=false}};
  if(a==='cancel')return go('처리 취소',x=>{delete x.job});
  if(a==='drop')return go('변경점 기록 안 함',x=>{delete x.draft});
- if(a==='publish'){const D=w.draft,items=D.items.map((x,i)=>({...x,spec:x.spec.filter((y,j)=>!cut.has(`${w.id}/${D.at}/${i}/${j}`))})).filter(x=>x.spec.length);if(!items.length)return toast('모두 빼셨어요. 기록할 줄을 하나 이상 남겨 주세요.');
-  return go('새 버전',x=>{if(!x.draft)throw Error('gone');const[d,h]=now().split(' '),l=x.versions.at(-1)?.v.match(/^v(\d+)\.(\d+)$/),v=l?`v${l[1]}.${+l[2]+1}`:'v1.0';see([x.id+'/'+v]);x.versions.forEach(z=>z.status??=x.status);x.versions.push({v,status:'디자인중',date:d,time:h,summary:D.summary||'',delta:true,items});const o=x.sessions?.at(-1);if(o)o.v=v;delete x.draft})}
+ if(a==='publish'){const D=w.draft,items=D.items.map((x,i)=>({...x,spec:x.spec.filter((y,j)=>!cut.has(`${w.id}/${D.at}/${i}/${j}`))})).filter(x=>x.spec.length),nd=L=>new Set(L.flatMap(x=>(x.screens||[]).map(s=>s.node))),was_=nd(D.items),left=nd(items),offs=D.items.flatMap((x,i)=>x.spec.filter((y,j)=>/^(새|삭제된) 화면$/.test(y.label)&&cut.has(`${w.id}/${D.at}/${i}/${j}`)).map(y=>[y.label[0]==='새'?'추가':'삭제',y.value??y.from])),fr=frames(D).filter(f=>(!was_.has(f.node)||left.has(f.node))&&!offs.some(([c,t])=>c===f.change&&t.startsWith(f.no.replace(/…$/,''))&&t.includes(`(${f.device})`)));if(!items.length)return toast('모두 빼셨어요. 기록할 줄을 하나 이상 남겨 주세요.');
+  return go('새 버전',x=>{if(!x.draft)throw Error('gone');const[d,h]=now().split(' '),l=x.versions.at(-1)?.v.match(/^v(\d+)\.(\d+)$/),v=l?`v${l[1]}.${+l[2]+1}`:'v1.0';see([x.id+'/'+v]);x.versions.forEach(z=>z.status??=x.status);x.versions.push({v,status:'디자인중',date:d,time:h,summary:D.summary||'',delta:true,frames:fr,items});const o=x.sessions?.at(-1);if(o)o.v=v;delete x.draft})}
  if(a==='tidy')return go('정리 요청',x=>{if(!x.draft)throw Error('gone');x.job={type:a,at:now(),id:Date.now().toString(36),state:'queued'}});
  if(AUTO&&(a==='start'||a==='end')){if(!figma(w.link)){form(w);$('we').textContent='자동으로 읽으려면 Figma 링크가 필요해요.';return}return go(a==='start'?'작업 시작 요청':'작업 종료 요청',x=>{x.job={type:a,at:now(),id:Date.now().toString(36),state:'queued'}})}
  if(a==='del'){more(false);gone=w;$('rt').textContent=`‘${w.title}’${w.versions.length?`의 버전 기록 ${w.versions.length}개도 함께 사라져요.`:' 업무가 목록에서 사라져요.'}${w.draft?' 아직 올리지 않은 변경점도 사라져요.':''}`;$('re').textContent='';$('dr').showModal();return}
