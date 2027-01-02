@@ -42,7 +42,13 @@
      "status": "정리완료"
     }
    ],
-   "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=25269-652170"
+   "link": "https://www.figma.com/design/yPutlU0YnHOGdDxOHjwU3v/-EVER?node-id=25269-652170",
+   "job": {
+    "type": "start",
+    "at": "2027-01-02 17:30",
+    "id": "mye5vlq0",
+    "state": "queued"
+   }
   },
   {
    "id": "wmybr92js",
